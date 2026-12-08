@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' version '8.5.0' }
+tasks.register('copyWebAssets', Copy) {
+    from rootProject.file('index.html')
+    into layout.projectDirectory.dir('src/main/assets')
+}
+android {
+    namespace 'com.xhs.photoexport'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.xhs.photoexport"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+}
+
+tasks.named('preBuild') { dependsOn tasks.named('copyWebAssets') }
