@@ -18,6 +18,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import java.io.File;
@@ -91,6 +92,17 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true); s.setAllowUniversalAccessFromFileURLs(true); s.setBuiltInZoomControls(false); s.setDisplayZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(true);
         webView.addJavascriptInterface(new JsBridge(), "AndroidBridge");
+        webView.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url.startsWith("file://") || url.startsWith("http://") || url.startsWith("https://")) return false;
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                    startActivity(intent);
+                } catch (Exception e) { toast("未检测到对应 App，将尝试网页搜索"); }
+                return true;
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
