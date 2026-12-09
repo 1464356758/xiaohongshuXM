@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f8f8">
 <link rel="icon" href="data:,">
-<title>清透图片工具</title>
+<title>美妆图文工具</title>
 <style>
 :root{
   --paper:oklch(0.985 0.002 80);--surface:oklch(1 0 0);--ink:oklch(0.19 0.005 80);
@@ -47,16 +47,18 @@ input[type=range]::-moz-range-track{height:4px;background:var(--line)}input[type
 .export-bar.on{display:block}.export-inner{width:min(100%,928px);margin:auto;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.export-inner button{width:100%}
 .toast{position:fixed;z-index:30;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--ink);color:var(--surface);padding:10px 16px;max-width:calc(100% - 32px);font-size:13px;opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out}.toast.show{opacity:1;transform:translate(-50%,0)}
 .privacy{font-size:12px;color:var(--muted);padding:20px 0 0;margin:0}.hidden{display:none!important}
-@media(min-width:760px){.app{padding-left:24px;padding-right:24px}.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}.stage-wrap{position:sticky;top:16px}.intro{padding-top:56px}.drop{min-height:300px}}
+.pane{display:none}.pane.active{display:block}.pane-body{padding:22px 0}.pane-title{font-size:25px;line-height:1.25;margin:0 0 8px}.pane-desc{color:var(--muted);font-size:14px;margin:0 0 20px}.action-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.action-row button{flex:1;min-width:130px}.wide-input,textarea{width:100%;min-height:46px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 12px;border-radius:0;margin-top:7px}textarea{min-height:150px;resize:vertical}.field-label{display:block;font-size:13px;font-weight:700;margin-top:14px}.topic-list{border-top:1px solid var(--line);margin-top:18px}.topic-item{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.topic-text{flex:1;font-weight:650}.topic-item button{flex:0 0 auto}.empty-note{color:var(--muted);font-size:14px;padding:20px 0}.tabbar{position:fixed;z-index:25;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line)}.tabbar button{border:0;background:var(--surface);color:var(--muted);font-size:13px;font-weight:650;min-height:60px}.tabbar button.active{color:var(--accent);background:var(--paper)}.export-bar{bottom:calc(64px + env(safe-area-inset-bottom))}.toast{bottom:calc(152px + env(safe-area-inset-bottom))}.poster-frame{background:var(--surface);padding:10px;border:1px solid var(--line);box-shadow:0 3px 0 var(--line);margin-top:14px}#posterPreview{display:block;width:100%;height:auto;aspect-ratio:3/4;background:#f5e8ec}.asset-status{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.mini-note{font-size:12px;color:var(--muted)}
+@media(min-width:760px){.app{padding-left:24px;padding-right:24px}.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}.stage-wrap{position:sticky;top:16px}.intro{padding-top:56px}.drop{min-height:300px}.poster-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.poster-frame{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar">
-  <div class="brand">清透图片工具<small>PHOTO EXPORT</small></div>
+  <div class="brand">美妆图文工具<small>TOPIC · COPY · POSTER · EXPORT</small></div>
   <button id="addTop" class="icon-btn hidden" type="button" aria-label="继续导入图片"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>导入</button>
 </header>
+<div id="pane-edit" class="pane active">
 <section id="intro" class="intro">
   <h1>把图片整理成<br>清透、自然的普通照片</h1>
   <p>针对美妆笔记常用的柔雾裸粉、冷蓝仙气与奶油日常风格。重新绘制成干净 JPG，尺寸统一，方便直接发布。</p>
@@ -116,15 +118,51 @@ input[type=range]::-moz-range-track{height:4px;background:var(--line)}input[type
   </div>
 </main>
 </div>
+<section id="pane-topic" class="pane"><div class="pane-body">
+  <h1 class="pane-title">单品选题</h1><p class="pane-desc">一次生成 10 个具体美妆单品，包含品牌、产品名和色号。点击使用后再进入文案，不会自动记为已做。</p>
+  <details><summary>DeepSeek 设置</summary><label class="field">DeepSeek Key（明文便于粘贴）<input id="dsKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴 DeepSeek API Key"></label><div class="action-row"><button id="saveDs" class="secondary" type="button">保存 Key</button></div></details>
+  <label class="field-label">选题方向<input id="niche" class="wide-input" type="text" value="日常美妆、低饱和妆容、通勤彩妆"></label>
+  <div class="action-row"><button id="btnTopics" class="primary" type="button">AI 生成 10 个选题</button></div>
+  <div id="topicList" class="topic-list"><p class="empty-note">生成后的选题会显示在这里，退出重开仍保留最近结果。</p></div>
+</div></section>
+<section id="pane-copy" class="pane"><div class="pane-body">
+  <h1 class="pane-title">笔记文案</h1><p class="pane-desc">文案与海报要点一起生成，所有内容都能继续手动修改。</p>
+  <label class="field-label">选题<input id="copyTopic" class="wide-input" type="text" placeholder="例如：YSL 粉管唇膏 #7B"></label>
+  <label class="field-label">官方商品名<input id="copyProduct" class="wide-input" type="text" placeholder="品牌 + 系列 + 产品名 + 色号"></label>
+  <div class="action-row"><button id="btnCopy" class="primary" type="button">生成笔记与海报要点</button></div>
+  <label class="field-label">笔记标题<input id="noteTitle" class="wide-input" type="text"></label>
+  <label class="field-label">正文<textarea id="noteBody"></textarea></label>
+  <label class="field-label">话题标签<input id="noteTags" class="wide-input" type="text"></label>
+  <label class="field-label">海报卖点（用 / 分隔）<input id="notePoints" class="wide-input" type="text" value="轻透润色 / 滋润柔滑 / 日常百搭"></label>
+  <div class="action-row"><button id="copyAll" class="secondary" type="button">复制完整文案</button><button id="goPoster" class="primary" type="button">去做图</button></div>
+</div></section>
+<section id="pane-poster" class="pane"><div class="pane-body">
+  <h1 class="pane-title">参考风格做图</h1><p class="pane-desc">本地套用参考图的排版结构，生成 1080×1440 普通 JPG。无需额外生图 API。</p>
+  <div id="posterTemplates" class="segmented" role="group" aria-label="海报模板"><button type="button" data-value="cover" class="active">封面</button><button type="button" data-value="color">色号解析</button><button type="button" data-value="wear">上妆对比</button><button type="button" data-value="fit">适合人群</button></div>
+  <div class="poster-layout"><div>
+    <div class="poster-frame"><canvas id="posterPreview" width="540" height="720" aria-label="海报实时预览"></canvas></div>
+    <div class="action-row"><button id="exportPoster" class="primary" type="button">保存海报到相册</button><button id="copyPrompt" class="secondary" type="button">复制 AI 出图指令</button></div>
+  </div><div>
+    <div class="action-row"><button id="posterProductBtn" class="secondary" type="button">导入产品图</button><button id="posterPersonBtn" class="secondary" type="button">导入人物图</button><button id="posterDetailBtn" class="secondary" type="button">导入细节图</button></div>
+    <p id="assetStatus" class="asset-status">尚未导入做图素材</p>
+    <label class="field-label">海报主标题<input id="posterTitle" class="wide-input" type="text" value="低饱和裸粉"></label>
+    <label class="field-label">副标题<input id="posterSubtitle" class="wide-input" type="text" value="不浓不艳，刚刚好的日常氛围感"></label>
+    <label class="field-label">三个要点<input id="posterPoints" class="wide-input" type="text" value="轻透润色 / 滋润柔滑 / 日常百搭"></label>
+    <p class="mini-note">封面优先使用人物图与产品图；色号解析、上妆对比最多取 3 张细节图；适合人群使用产品图作背景。</p>
+  </div></div>
+</div></section>
+</div>
 <div id="exportBar" class="export-bar"><div class="export-inner"><button id="exportAll" class="secondary" type="button">导出全部</button><button id="exportCurrent" class="primary" type="button">保存当前到相册</button></div></div>
+<nav class="tabbar" aria-label="主要功能"><button type="button" data-pane="topic">选题</button><button type="button" data-pane="copy">文案</button><button type="button" data-pane="poster">做图</button><button type="button" data-pane="edit" class="active">修图</button></nav>
 <input id="fileInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<input id="posterProductInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"><input id="posterPersonInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"><input id="posterDetailInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var preview=$("preview"),ctx=preview.getContext("2d",{willReadFrequently:true});
-var items=[],activeId=null,nextId=1,renderQueued=false,busy=false;
+var items=[],activeId=null,nextId=1,renderQueued=false,busy=false,currentPane="edit";
 try{var savedRepo=JSON.parse(localStorage.getItem("xhs_photo_repo_cfg")||"{}");$("repoToken").value=savedRepo.token||"";$("repoSync").checked=!!savedRepo.sync}catch(e){}
 $("saveRepo").addEventListener("click",function(){var token=$("repoToken").value.trim(),sync=$("repoSync").checked;if(sync&&!token){toast("开启备份前请先粘贴 Token");return}localStorage.setItem("xhs_photo_repo_cfg",JSON.stringify({token:token,sync:sync}));toast("备份设置已保存在本机")});
 var settings={ratio:"3:4",preset:"clear",exposure:5,contrast:2,saturation:-3,temperature:0,sharpen:10,grain:0,resolution:1080,quality:93};
@@ -137,7 +175,9 @@ var presets={
 var toastTimer;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 function active(){for(var i=0;i<items.length;i++)if(items[i].id===activeId)return items[i];return null}
-function showEditor(){var on=items.length>0;$("intro").classList.toggle("hidden",on);$("editor").classList.toggle("on",on);$("exportBar").classList.toggle("on",on);$("addTop").classList.toggle("hidden",!on)}
+function showEditor(){var on=items.length>0;$("intro").classList.toggle("hidden",on);$("editor").classList.toggle("on",on);$("exportBar").classList.toggle("on",on&&currentPane==="edit");$("addTop").classList.toggle("hidden",!on||currentPane!=="edit")}
+function switchPane(name){currentPane=name;document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("active",p.id==="pane-"+name)});document.querySelectorAll(".tabbar button").forEach(function(b){b.classList.toggle("active",b.dataset.pane===name)});showEditor();window.scrollTo(0,0);if(name==="poster")renderPoster()}
+document.querySelectorAll(".tabbar button").forEach(function(b){b.addEventListener("click",function(){switchPane(b.dataset.pane)})});
 function pick(){if(!busy)$("fileInput").click()}
 $("pickEmpty").addEventListener("click",pick);$("addTop").addEventListener("click",pick);
 $("fileInput").addEventListener("change",function(e){loadFiles(Array.prototype.slice.call(e.target.files||[]));e.target.value=""});
@@ -238,7 +278,49 @@ async function exportImages(all){
  catch(e){toast(e.message==="missing token"?"请先粘贴 Token 并保存备份设置":"导出失败，请减少图片或改用标准精度")}finally{busy=false;btn.disabled=false;btn.textContent=old}
 }
 $("exportCurrent").addEventListener("click",function(){exportImages(false)});$("exportAll").addEventListener("click",function(){exportImages(true)});
-syncControls();showEditor();
+/* 选题与文案 */
+try{$("dsKey").value=localStorage.getItem("xhs_photo_ds_key")||""}catch(e){}
+$("saveDs").addEventListener("click",function(){localStorage.setItem("xhs_photo_ds_key",$("dsKey").value.trim());toast("DeepSeek Key 已保存在本机")});
+async function aiJSON(prompt){
+ var key=$("dsKey").value.trim();if(!key)throw new Error("请先在选题页粘贴 DeepSeek Key");
+ var res=await fetch("https://api.deepseek.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"deepseek-chat",temperature:.8,response_format:{type:"json_object"},messages:[{role:"system",content:"你是小红书美妆编辑，只输出合法 JSON。"},{role:"user",content:prompt}]})});
+ if(!res.ok)throw new Error("DeepSeek 请求失败 "+res.status);var data=await res.json(),text=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;if(!text)throw new Error("AI 没有返回内容");return JSON.parse(text.replace(/^```json\s*|\s*```$/g,""));
+}
+var topicResults=[];try{topicResults=JSON.parse(localStorage.getItem("xhs_photo_topics")||"[]");var lastNote=JSON.parse(localStorage.getItem("xhs_photo_note")||"{}");["copyTopic","copyProduct","noteTitle","noteBody","noteTags","notePoints"].forEach(function(id){if(lastNote[id])$(id).value=lastNote[id]})}catch(e){}
+function renderTopics(){var box=$("topicList");box.textContent="";if(!topicResults.length){box.innerHTML='<p class="empty-note">生成后的选题会显示在这里，退出重开仍保留最近结果。</p>';return}topicResults.forEach(function(t){var row=document.createElement("div");row.className="topic-item";var text=document.createElement("div");text.className="topic-text";text.textContent=t.title;var btn=document.createElement("button");btn.type="button";btn.className="secondary";btn.textContent="使用";btn.addEventListener("click",function(){$("copyTopic").value=t.title;$("copyProduct").value=t.product||"";saveNote();switchPane("copy")});row.appendChild(text);row.appendChild(btn);box.appendChild(row)})}
+function saveNote(){try{var n={};["copyTopic","copyProduct","noteTitle","noteBody","noteTags","notePoints"].forEach(function(id){n[id]=$(id).value});localStorage.setItem("xhs_photo_note",JSON.stringify(n))}catch(e){}}
+$("btnTopics").addEventListener("click",async function(){var b=this,old=b.textContent;b.disabled=true;b.textContent="正在找单品…";try{var d=await aiJSON("围绕“"+$("niche").value+"”给出10个近期适合小红书的具体美妆单品选题。必须是一个明确单品，包含品牌、官方系列、产品名和色号；不要用测评、推荐等词代替商品名。输出 {\"topics\":[{\"title\":\"有吸引力的笔记选题\",\"product\":\"电商官方全名，含#色号\"}]}，不要输出其他字段。");topicResults=(d.topics||[]).map(function(x){return typeof x==="string"?{title:x,product:x}:{title:x.title||"",product:x.product||""}}).filter(function(x){return x.title});if(topicResults.length!==10)throw new Error("返回选题数量不完整，请重试");localStorage.setItem("xhs_photo_topics",JSON.stringify(topicResults));renderTopics();toast("已生成 10 个选题")}catch(e){toast(e.message||"生成失败，请检查 Key 和网络")}finally{b.disabled=false;b.textContent=old}});
+$("btnCopy").addEventListener("click",async function(){var b=this,old=b.textContent;if(!$("copyTopic").value.trim()){toast("请先选择或输入选题");return}b.disabled=true;b.textContent="正在写文案…";try{var d=await aiJSON("为小红书美妆笔记写文案。选题："+$("copyTopic").value+"；官方商品名："+$("copyProduct").value+"。要求自然口语、真实使用感，不虚构功效，不夸大。输出 {\"title\":\"20字内标题\",\"body\":\"120到180字正文，包含真实换行\",\"tags\":\"#美妆 #口红试色 等5个标签\",\"points\":[\"海报要点1\",\"海报要点2\",\"海报要点3\"]}");$("noteTitle").value=String(d.title||"").replace(/\\n/g,"\n");$("noteBody").value=String(d.body||"").replace(/\\n/g,"\n");$("noteTags").value=d.tags||"";$("notePoints").value=(d.points||[]).join(" / ");saveNote();toast("文案已生成，可继续修改")}catch(e){toast(e.message||"文案生成失败")}finally{b.disabled=false;b.textContent=old}});
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("已复制")},function(){fallbackCopy(text)})}else fallbackCopy(text)}
+function fallbackCopy(text){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("已复制")}catch(e){toast("复制失败，请长按文本复制")}ta.remove()}
+$("copyAll").addEventListener("click",function(){copyText($("noteTitle").value+"\n\n"+$("noteBody").value+"\n\n"+$("noteTags").value)});
+$("goPoster").addEventListener("click",function(){$("posterTitle").value=$("copyProduct").value||$("copyTopic").value||$("noteTitle").value;$("posterSubtitle").value=$("noteTitle").value;$("posterPoints").value=$("notePoints").value;saveNote();switchPane("poster")});
+/* 本地参考风格海报 */
+var poster={template:"cover",product:null,person:null,details:[]},posterBusy=false;
+function readLocalImage(file){return new Promise(function(resolve,reject){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)){reject(new Error("图片格式不支持"));return}var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){resolve(img)};img.onerror=reject;img.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
+$("posterProductBtn").addEventListener("click",function(){$("posterProductInput").click()});$("posterPersonBtn").addEventListener("click",function(){$("posterPersonInput").click()});$("posterDetailBtn").addEventListener("click",function(){$("posterDetailInput").click()});
+$("posterProductInput").addEventListener("change",async function(){try{poster.product=await readLocalImage(this.files[0]);assetStatus();renderPoster()}catch(e){toast("产品图读取失败")}this.value=""});
+$("posterPersonInput").addEventListener("change",async function(){try{poster.person=await readLocalImage(this.files[0]);assetStatus();renderPoster()}catch(e){toast("人物图读取失败")}this.value=""});
+$("posterDetailInput").addEventListener("change",async function(){try{var fs=Array.prototype.slice.call(this.files||[]).slice(0,3);poster.details=[];for(var i=0;i<fs.length;i++)poster.details.push(await readLocalImage(fs[i]));assetStatus();renderPoster()}catch(e){toast("细节图读取失败")}this.value=""});
+function assetStatus(){$("assetStatus").textContent="产品图："+(poster.product?"已导入":"未导入")+" · 人物图："+(poster.person?"已导入":"未导入")+" · 细节图："+poster.details.length+" 张"}
+document.querySelectorAll("#posterTemplates button").forEach(function(b){b.addEventListener("click",function(){poster.template=b.dataset.value;document.querySelectorAll("#posterTemplates button").forEach(function(x){x.classList.toggle("active",x===b)});renderPoster()})});
+["posterTitle","posterSubtitle","posterPoints"].forEach(function(id){$(id).addEventListener("input",renderPoster)});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
+function imgCover(c,img,x,y,w,h){if(!img){c.fillStyle="rgba(255,255,255,.38)";c.fillRect(x,y,w,h);c.fillStyle="#806b72";c.font='500 28px "PingFang SC","Microsoft YaHei",sans-serif';c.textAlign="center";c.fillText("导入图片",x+w/2,y+h/2);c.textAlign="left";return}var s=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore()}
+function pf(c,size,weight,serif){c.font=(weight||600)+" "+size+"px "+(serif?'"Noto Serif CJK SC","Songti SC","SimSun",serif':'"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif')}
+function wrapText(c,text,x,y,maxWidth,lineHeight,maxLines){var lines=[],line="",chars=String(text||"").split("");for(var i=0;i<chars.length;i++){var test=line+chars[i];if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=chars[i]}else line=test}if(line)lines.push(line);if(maxLines&&lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+"…"}for(i=0;i<lines.length;i++)c.fillText(lines[i],x,y+i*lineHeight);return y+lines.length*lineHeight}
+function points(){return $("posterPoints").value.split(/\s*\/\s*|、/).filter(Boolean).slice(0,3)}
+function posterBase(c){var g=c.createLinearGradient(0,0,1080,1440);g.addColorStop(0,"#f9edf1");g.addColorStop(1,"#e8cbd6");c.fillStyle=g;c.fillRect(0,0,1080,1440);c.fillStyle="rgba(255,255,255,.34)";for(var i=0;i<16;i++){c.beginPath();c.arc((i*193)%1080,(i*317)%1440,45+(i%3)*30,0,Math.PI*2);c.fill()}}
+function drawPosterTo(canvas){var c=canvas.getContext("2d"),s=canvas.width/1080;c.setTransform(s,0,0,s,0,0);c.textBaseline="alphabetic";posterBase(c);var title=$("posterTitle").value||"低饱和裸粉",sub=$("posterSubtitle").value,ps=points();
+ if(poster.template==="cover"){if(poster.person)imgCover(c,poster.person,0,0,1080,1440);c.fillStyle="rgba(255,248,250,.82)";c.fillRect(0,0,1080,600);c.fillStyle="#191719";pf(c,82,800,true);wrapText(c,title,52,135,970,100,2);c.fillStyle="#c72d67";pf(c,48,650,true);wrapText(c,sub,55,390,850,62,2);imgCover(c,poster.product,35,660,465,610);for(var i=0;i<ps.length;i++){c.fillStyle="rgba(255,255,255,.9)";rr(c,48,1260+i*56,310,46,23);c.fill();c.fillStyle="#a92857";pf(c,25,700);c.fillText("✓  "+ps[i],70,1291+i*56)}}
+ else if(poster.template==="color"){c.fillStyle="#191719";pf(c,76,800,true);wrapText(c,title,48,125,980,92,2);c.fillStyle="#bd2d64";pf(c,36,600);wrapText(c,sub,52,290,920,48,2);imgCover(c,poster.product,25,385,555,995);for(var i=0;i<3;i++){var y=385+i*335,img=poster.details[i]||poster.product;imgCover(c,img,605,y,435,245);c.fillStyle="#b9265e";pf(c,32,750);c.fillText(ps[i]||(["低饱和裸粉","水润透亮","滋润柔滑"][i]),610,y+285);c.fillStyle="#332d30";pf(c,24,500);c.fillText(["不浓不艳，温柔显气色","轻透润色，自然有光泽","上唇顺滑，日常百搭"][i],610,y+322)}}
+ else if(poster.template==="wear"){c.fillStyle="rgba(255,255,255,.88)";rr(c,25,25,1030,190,28);c.fill();c.fillStyle="#191719";pf(c,64,800,true);wrapText(c,"上唇效果："+title,55,112,960,72,2);imgCover(c,poster.person,20,245,620,1145);for(var i=0;i<3;i++){var y=245+i*385,img=poster.details[i]||poster.product;imgCover(c,img,665,y,375,265);c.fillStyle="#b9265e";pf(c,34,750);c.fillText(ps[i]||(["浅唇效果","正常唇色","深唇效果"][i]),670,y+310);c.fillStyle="#332d31";pf(c,25,500);c.fillText(["清透裸粉，提亮气色","自然柔和，日常百搭","依然有气色，不突兀"][i],670,y+350)}}
+ else{imgCover(c,poster.product,0,0,1080,1440);c.fillStyle="rgba(255,244,248,.72)";c.fillRect(0,0,1080,1440);c.fillStyle="#191719";pf(c,82,800,true);c.fillText("适合 / 不适合",55,145);pf(c,40,500,true);wrapText(c,sub||"先看看你是哪一类",58,220,900,52,2);var labels=["更适合这样的人","可能不太适合这样的人"];for(var card=0;card<2;card++){var y=300+card*480;c.fillStyle="rgba(255,255,255,.91)";rr(c,48,y,840,410,28);c.fill();c.fillStyle="#c93670";rr(c,78,y+30,510,68,28);c.fill();c.fillStyle="#fff8fa";pf(c,36,750);c.fillText(labels[card],110,y+78);c.fillStyle="#342d31";pf(c,29,500);var arr=card===0?["喜欢低饱和、自然提气色","日常通勤、约会、拍照都适合","喜欢水润透亮的妆感"]:["追求高遮盖、显色明显","完全不喜欢光泽妆效","更偏好浓郁、强存在感的唇色"];for(var j=0;j<3;j++){c.fillStyle="#c93670";c.beginPath();c.arc(105,y+150+j*72,10,0,Math.PI*2);c.fill();c.fillStyle="#342d31";c.fillText(arr[j],140,y+161+j*72)}}}
+ c.setTransform(1,0,0,1,0,0)}
+function renderPoster(){var c=$("posterPreview");if(c)drawPosterTo(c)}
+$("exportPoster").addEventListener("click",async function(){if(posterBusy)return;if(!poster.product&&!poster.person&&!poster.details.length){toast("请先导入至少一张做图素材");return}posterBusy=true;var b=this,old=b.textContent;b.disabled=true;b.textContent="正在生成…";try{var canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1440;drawPosterTo(canvas);var blob=await new Promise(function(resolve,reject){canvas.toBlob(function(x){x?resolve(x):reject(new Error("编码失败"))},"image/jpeg",.93)}),name=timeName(0);await saveBlob(blob,name);if($("repoSync").checked){if(!$("repoToken").value.trim())throw new Error("missing token");await backupBlob(blob,name)}toast((window.AndroidBridge?"海报已保存到相册":"海报已下载")+($("repoSync").checked?"，仓库备份完成":""))}catch(e){toast(e.message==="missing token"?"请先粘贴仓库 Token":"海报导出失败，请重试")}finally{posterBusy=false;b.disabled=false;b.textContent=old}});
+$("copyPrompt").addEventListener("click",function(){var names={cover:"封面：人物近景与产品组合，左上大标题，底部三个卖点",color:"色号解析：左侧产品大图，右侧三张质地或试色细节",wear:"上妆对比：左侧人物，右侧三种唇色或妆效",fit:"适合人群：产品氛围背景，上下两块适合与不适合说明卡"};copyText("生成一张1080×1440、3:4的小红书美妆海报。商品："+($("copyProduct").value||$("copyTopic").value)+"。主标题："+$("posterTitle").value+"。副标题："+$("posterSubtitle").value+"。卖点："+$("posterPoints").value+"。版式："+names[poster.template]+"。整体为柔雾裸粉、低饱和、精致水润的产品摄影风格，文字清晰准确，不添加虚假手机拍摄参数。")});
+syncControls();showEditor();renderTopics();renderPoster();
 })();
 </script>
 </body>
