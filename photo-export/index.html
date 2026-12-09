@@ -3,324 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f8f8">
+<meta name="theme-color" content="#f8f7f5">
 <link rel="icon" href="data:,">
-<title>美妆图文工具</title>
+<title>美妆图文工作流</title>
 <style>
-:root{
-  --paper:oklch(0.985 0.002 80);--surface:oklch(1 0 0);--ink:oklch(0.19 0.005 80);
-  --muted:oklch(0.48 0.008 80);--line:oklch(0.89 0.005 80);--soft:oklch(0.94 0.005 80);
-  --accent:oklch(0.54 0.07 245);--accent-press:oklch(0.46 0.07 245);--danger:oklch(0.5 0.16 25)
-}
-*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
-body{margin:0;min-height:100dvh;font-size:16px;line-height:1.55;overflow-x:hidden}
-button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.45}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-button{min-height:44px;transition:background-color .15s ease-out,color .15s ease-out,transform .15s ease-out}
-button:active{transform:scale(.98)}
-.app{width:min(100%,960px);margin:0 auto;padding:0 16px calc(112px + env(safe-area-inset-bottom))}
-.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:19px;font-weight:700;letter-spacing:.02em}.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.12em}
-.icon-btn{border:0;background:transparent;padding:8px 12px;display:inline-flex;align-items:center;gap:7px;font-weight:600}
-.icon-btn:hover{background:var(--soft)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.intro{padding:42px 0 24px}.intro h1{font-size:30px;line-height:1.2;margin:0 0 12px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted);max-width:34em}
-.drop{margin-top:28px;min-height:260px;border:1px dashed var(--muted);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:14px}
-.drop svg{width:38px;height:38px}.drop strong{font-size:18px}.drop span{font-size:13px;color:var(--muted)}
-.primary{border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:10px 20px;font-weight:700}
-.primary:hover:not(:disabled){background:var(--accent-press)}.secondary{border:1px solid var(--line);background:var(--surface);padding:10px 16px;font-weight:650}.secondary:hover:not(:disabled){background:var(--soft)}
-.editor{display:none}.editor.on{display:block}.workspace{display:grid;grid-template-columns:1fr;gap:20px;padding-top:18px}
-.preview-column{min-width:0}.stage-wrap{background:var(--surface);padding:12px;border:1px solid var(--line);box-shadow:0 3px 0 var(--line)}
-.stage{position:relative;width:100%;aspect-ratio:3/4;background:var(--soft);overflow:hidden;touch-action:none;cursor:grab}.stage:active{cursor:grabbing}
-#preview{display:block;width:100%;height:100%;object-fit:contain}.stage-hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;min-height:82px}.thumb{position:relative;flex:0 0 58px;height:72px;border:2px solid transparent;background:var(--soft)}.thumb.active{border-color:var(--accent)}
-.thumb-select{display:block;width:100%;height:100%;min-height:0;border:0;padding:0;background:var(--soft)}.thumb-select img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb-remove{position:absolute;right:-5px;top:-7px;width:24px;min-height:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--surface);font-size:16px;line-height:1}
-.controls{min-width:0}.control-section{border-top:1px solid var(--line);padding:16px 0}.control-section:first-child{border-top:0;padding-top:0}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section-head h2{font-size:15px;margin:0}.text-btn{border:0;background:transparent;color:var(--accent);padding:6px 8px;min-height:36px;font-size:13px}
-.segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--soft);padding:3px}.segmented button{border:0;background:transparent;min-height:42px;padding:7px 4px;font-size:13px}.segmented button.active{background:var(--surface);box-shadow:0 1px 3px oklch(0 0 0/.12);font-weight:700}.segmented button:hover:not(.active){background:oklch(0.97 0.003 80)}
-details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:32px}summary::marker{color:var(--muted)}
-.slider-row{display:grid;grid-template-columns:52px 1fr 42px;align-items:center;gap:10px;margin-top:13px;font-size:13px}.slider-row output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:40px;background:transparent;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--muted);margin-top:-12px;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
-input[type=range]::-moz-range-track{height:4px;background:var(--line)}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--muted);border:3px solid var(--surface)}
-.note{font-size:12px;color:var(--muted);margin:12px 0 0}.field{display:block;font-size:13px;font-weight:650;margin-top:12px}.field input[type=text]{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 10px;border-radius:0}.check-row{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;font-size:14px}.check-row input{width:20px;height:20px;accent-color:var(--accent)}.export-bar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:oklch(0.985 0.002 80/.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);display:none}
-.export-bar.on{display:block}.export-inner{width:min(100%,928px);margin:auto;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.export-inner button{width:100%}
-.toast{position:fixed;z-index:30;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--ink);color:var(--surface);padding:10px 16px;max-width:calc(100% - 32px);font-size:13px;opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out}.toast.show{opacity:1;transform:translate(-50%,0)}
-.privacy{font-size:12px;color:var(--muted);padding:20px 0 0;margin:0}.hidden{display:none!important}
-.pane{display:none}.pane.active{display:block}.pane-body{padding:22px 0}.pane-title{font-size:25px;line-height:1.25;margin:0 0 8px}.pane-desc{color:var(--muted);font-size:14px;margin:0 0 20px}.action-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.action-row button{flex:1;min-width:130px}.wide-input,textarea{width:100%;min-height:46px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 12px;border-radius:0;margin-top:7px}textarea{min-height:150px;resize:vertical}.field-label{display:block;font-size:13px;font-weight:700;margin-top:14px}.topic-list{border-top:1px solid var(--line);margin-top:18px}.topic-item{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.topic-text{flex:1;font-weight:650}.topic-item button{flex:0 0 auto}.empty-note{color:var(--muted);font-size:14px;padding:20px 0}.tabbar{position:fixed;z-index:25;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line)}.tabbar button{border:0;background:var(--surface);color:var(--muted);font-size:13px;font-weight:650;min-height:60px}.tabbar button.active{color:var(--accent);background:var(--paper)}.export-bar{bottom:calc(64px + env(safe-area-inset-bottom))}.toast{bottom:calc(152px + env(safe-area-inset-bottom))}.poster-frame{background:var(--surface);padding:10px;border:1px solid var(--line);box-shadow:0 3px 0 var(--line);margin-top:14px}#posterPreview{display:block;width:100%;height:auto;aspect-ratio:3/4;background:#f5e8ec}.asset-status{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.mini-note{font-size:12px;color:var(--muted)}
-@media(min-width:760px){.app{padding-left:24px;padding-right:24px}.workspace{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}.stage-wrap{position:sticky;top:16px}.intro{padding-top:56px}.drop{min-height:300px}.poster-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.poster-frame{margin-top:0}}
+:root{--bg:#f8f7f5;--paper:#fff;--ink:#262322;--muted:#766f6b;--line:#e5dfda;--soft:#f0ece8;--accent:#a73d5c;--accent2:#863047;--green:#37755a;--danger:#a43b36}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}body{margin:0;min-height:100dvh;font-size:16px;line-height:1.55;padding-bottom:calc(82px + env(safe-area-inset-bottom));overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;min-height:44px}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c98499;outline-offset:2px}.wrap{width:min(100%,760px);margin:auto;padding:0 16px}.top{padding:22px 0 12px;border-bottom:1px solid var(--line)}.top b{font-size:21px}.top small{display:block;color:var(--muted);font-size:12px;letter-spacing:.1em;margin-top:2px}.pane{display:none}.pane.active{display:block}.head{padding:26px 0 14px}.head h1{font-size:27px;line-height:1.25;margin:0 0 7px;letter-spacing:-.02em}.head p,.hint{color:var(--muted);font-size:13px;margin:0}.card{background:var(--paper);border:1px solid var(--line);padding:16px;margin:12px 0}.card h2{font-size:16px;margin:0 0 12px}.field{display:block;font-size:13px;font-weight:700;margin:13px 0 0}.field input,.field textarea,.field select,.wide{display:block;width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 12px;margin-top:6px;border-radius:0;min-height:46px}textarea{min-height:130px;resize:vertical;line-height:1.65}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1;min-width:120px}.primary,.secondary,.danger{border:1px solid var(--line);padding:9px 13px;font-weight:700;background:#fff}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary:hover:not(:disabled){background:var(--accent2)}.secondary:hover:not(:disabled){background:var(--soft)}.danger{color:var(--danger)}details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:32px}.status{font-size:13px;color:var(--muted);min-height:20px;margin:9px 0 0;overflow-wrap:anywhere}.status.ok{color:var(--green)}.status.err{color:var(--danger)}.topic{border-bottom:1px solid var(--line);padding:14px 42px 14px 0;position:relative;cursor:pointer}.topic:first-child{border-top:1px solid var(--line)}.topic .t{font-weight:750}.topic .r{font-size:12px;color:var(--muted);margin-top:3px}.topic .p{font-size:13px;color:var(--accent);margin-top:4px}.star{position:absolute;right:0;top:10px;border:0;background:transparent;font-size:25px;color:#c5bbae;padding:4px;min-height:40px}.star.on{color:#d18b21}.empty{font-size:13px;color:var(--muted);padding:14px 0}.search-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.search-grid img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid transparent;background:var(--soft);cursor:pointer}.search-grid img.selected{border-color:var(--accent)}.preview-product{display:flex;gap:12px;align-items:center;margin-top:12px}.preview-product img{width:86px;height:112px;object-fit:cover;border:1px solid var(--line)}.preview-product div{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.note-title{font-size:20px;font-weight:800;margin:12px 0}.note-body{white-space:pre-wrap;font-size:14px}.tags{color:var(--accent);font-size:13px;margin-top:10px}.shot{border-top:1px solid var(--line);padding:15px 0}.shot h3{font-size:15px;margin:0 0 7px}.prompt{white-space:pre-wrap;word-break:break-word;font-size:13px;color:#554d49;background:var(--bg);padding:12px;max-height:280px;overflow:auto}.person-link{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.notice{font-size:12px;color:var(--muted);background:var(--soft);padding:12px;margin:12px 0}.hidden{display:none!important}.drop{border:1px dashed #a99d94;background:var(--paper);padding:25px 16px;text-align:center;margin:12px 0}.drop strong{display:block;margin-bottom:5px}.drop span{display:block;font-size:12px;color:var(--muted);margin-bottom:12px}.workspace{display:grid;grid-template-columns:1fr;gap:14px}.stage-wrap{background:#fff;border:1px solid var(--line);padding:10px}.stage{aspect-ratio:3/4;overflow:hidden;background:var(--soft);touch-action:none;cursor:grab}.stage:active{cursor:grabbing}#preview{display:block;width:100%;height:100%}.thumbs{display:flex;gap:8px;overflow:auto;padding:12px 2px}.thumb{position:relative;flex:0 0 58px;height:72px;border:2px solid transparent}.thumb.active{border-color:var(--accent)}.thumb .choose{border:0;padding:0;min-height:0;width:100%;height:100%;background:var(--soft)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .close{position:absolute;right:-6px;top:-7px;width:25px;min-height:25px;height:25px;border:0;border-radius:50%;background:var(--ink);color:#fff;padding:0}.segmented{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);padding:3px;gap:3px}.segmented button{border:0;background:transparent;padding:7px 3px;font-size:12px}.segmented button.active{background:#fff;color:var(--accent);font-weight:800}.slider{display:grid;grid-template-columns:50px 1fr 38px;gap:9px;align-items:center;font-size:12px;margin-top:9px}.slider output{text-align:right;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--accent)}.check{display:flex;gap:9px;align-items:center;font-size:13px;margin-top:12px;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--accent)}.export-actions{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--bg);padding:10px 0;z-index:5}.tabbar{position:fixed;z-index:20;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line)}.tabbar button{border:0;background:#fff;color:var(--muted);font-size:12px;font-weight:700}.tabbar button.active{color:var(--accent);background:var(--bg)}.toast{position:fixed;z-index:40;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:10px 15px;max-width:calc(100% - 32px);font-size:13px;opacity:0;pointer-events:none;transition:.18s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:680px){.workspace{grid-template-columns:1fr 1fr;align-items:start}.stage-wrap{position:sticky;top:12px}.wrap{padding:0 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
-  <div class="brand">美妆图文工具<small>TOPIC · COPY · POSTER · EXPORT</small></div>
-  <button id="addTop" class="icon-btn hidden" type="button" aria-label="继续导入图片"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>导入</button>
-</header>
-<div id="pane-edit" class="pane active">
-<section id="intro" class="intro">
-  <h1>把图片整理成<br>清透、自然的普通照片</h1>
-  <p>针对美妆笔记常用的柔雾裸粉、冷蓝仙气与奶油日常风格。重新绘制成干净 JPG，尺寸统一，方便直接发布。</p>
-  <div class="drop">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4M12 16V4m-5 5 5-5 5 5"/></svg>
-    <strong>导入一张或多张图片</strong><span>支持 JPG、PNG、WebP，仅在手机本地处理</span>
-    <button id="pickEmpty" class="primary" type="button">选择图片</button>
-  </div>
+<div class="wrap">
+<header class="top"><b>美妆图文工作流</b><small>TOPIC · IMAGE · PROMPT · PHOTO</small></header>
+<section id="pane-topic" class="pane active">
+<div class="head"><h1>选一个具体单品</h1><p>选题只在使用时带入，不会自动记为已做。</p></div>
+<details id="settings"><summary>设置 DeepSeek 与 GitHub</summary>
+<label class="field">DeepSeek Key（明文便于粘贴）<input id="dsKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴 DeepSeek API Key"></label>
+<label class="field">GitHub Token（明文便于粘贴）<input id="ghToken" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴有仓库内容权限的 Token"></label>
+<label class="field">GitHub 仓库<input id="ghRepo" type="text" value="1464356758/xiaohongshuXM" readonly></label>
+<div class="row"><button id="saveCfg" class="secondary" type="button">保存设置到本机</button></div><p class="hint" style="margin-top:8px">凭据只保存在本机，不写入源码。</p>
+</details>
+<div class="card"><h2>热点单品选题</h2><label class="field">选题方向<input id="niche" type="text" value="日常美妆、低饱和妆容、通勤彩妆"></label><div class="row"><button id="genTopics" class="primary" type="button">AI 生成 10 个选题</button></div><p id="topicStatus" class="status"></p><div id="topicList"></div></div>
+<div class="card"><h2>当前选题</h2><input id="topic" class="wide" type="text" placeholder="点上方选题，或手动输入"><div class="row"><button id="recordTopic" class="secondary" type="button">这篇做完了，记录到 GitHub</button></div><p class="hint" style="margin-top:8px">只有点击这里才写入已做仓库，同时保存当前文案与四图指令。</p></div>
+<div class="card"><h2>我的收藏</h2><div id="favList"><p class="empty">还没有收藏。</p></div></div>
+<div class="card"><h2>已存话题</h2><button id="loadArchive" class="secondary" type="button">刷新已存话题</button><div id="archiveList"></div></div>
 </section>
-<main id="editor" class="editor">
-  <div class="workspace">
-    <section class="preview-column" aria-label="图片预览">
-      <div class="stage-wrap"><div id="stage" class="stage"><canvas id="preview" width="540" height="720" aria-label="处理效果预览，可拖动调整构图"></canvas></div></div>
-      <p class="stage-hint">拖动图片调整构图 · 双重点击恢复居中</p>
-      <div id="thumbs" class="thumbs" aria-label="已导入图片"></div>
-    </section>
-    <section class="controls" aria-label="图片调整">
-      <div class="control-section">
-        <div class="section-head"><h2>画面比例</h2><button id="resetCrop" class="text-btn" type="button">重置构图</button></div>
-        <div id="ratios" class="segmented" role="group" aria-label="画面比例">
-          <button type="button" data-value="3:4" class="active">3:4</button><button type="button" data-value="4:5">4:5</button><button type="button" data-value="1:1">1:1</button><button type="button" data-value="original">原比例</button>
-        </div>
-      </div>
-      <div class="control-section">
-        <div class="section-head"><h2>风格预设</h2><button id="resetAll" class="text-btn" type="button">全部重置</button></div>
-        <div id="presets" class="segmented" role="group" aria-label="风格预设">
-          <button type="button" data-value="clear" class="active">清透</button><button type="button" data-value="pink">裸粉</button><button type="button" data-value="cool">冷蓝</button><button type="button" data-value="cream">奶油</button>
-        </div>
-      </div>
-      <details open><summary>细节微调</summary>
-        <div id="sliders">
-          <label class="slider-row"><span>亮度</span><input data-key="exposure" type="range" min="-30" max="30" step="1"><output></output></label>
-          <label class="slider-row"><span>对比度</span><input data-key="contrast" type="range" min="-25" max="25" step="1"><output></output></label>
-          <label class="slider-row"><span>饱和度</span><input data-key="saturation" type="range" min="-30" max="30" step="1"><output></output></label>
-          <label class="slider-row"><span>色温</span><input data-key="temperature" type="range" min="-25" max="25" step="1"><output></output></label>
-          <label class="slider-row"><span>锐化</span><input data-key="sharpen" type="range" min="0" max="35" step="1"><output></output></label>
-          <label class="slider-row"><span>颗粒</span><input data-key="grain" type="range" min="0" max="10" step="1"><output></output></label>
-        </div>
-      </details>
-      <details><summary>导出设置</summary>
-        <div class="control-section">
-          <div class="section-head"><h2>输出精度</h2></div>
-          <div id="resolution" class="segmented" role="group" aria-label="输出精度"><button type="button" data-value="1080" class="active">标准</button><button type="button" data-value="1440">高清</button></div>
-          <label class="slider-row"><span>JPG 质量</span><input id="quality" type="range" min="80" max="100" step="1" value="93"><output id="qualityOut">93%</output></label>
-          <p class="note">标准适合日常发布；高清保留更多细节，文件也更大。</p>
-        </div>
-      </details>
-      <details><summary>仓库备份（可选）</summary>
-        <label class="field">GitHub 仓库<input id="repoName" type="text" value="1464356758/xiaohongshuXM" readonly></label>
-        <label class="field">GitHub Token（明文便于粘贴）<input id="repoToken" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴有仓库内容权限的 Token"></label>
-        <label class="check-row"><input id="repoSync" type="checkbox">导出后同步备份到原仓库</label>
-        <button id="saveRepo" class="secondary" type="button">保存备份设置</button>
-        <p class="note">保存到 photo-export/exports/。Token 仅保留在本机；不上传原图，只备份处理后的 JPG。</p>
-      </details>
-      <p class="privacy">导出为重新绘制的普通 JPG，不携带原始 EXIF，也不写入虚假的手机品牌、机型或拍摄参数。发布 AI 内容时请遵守平台声明规则。</p>
-    </section>
-  </div>
-</main>
-</div>
-<section id="pane-topic" class="pane"><div class="pane-body">
-  <h1 class="pane-title">单品选题</h1><p class="pane-desc">一次生成 10 个具体美妆单品，包含品牌、产品名和色号。点击使用后再进入文案，不会自动记为已做。</p>
-  <details><summary>DeepSeek 设置</summary><label class="field">DeepSeek Key（明文便于粘贴）<input id="dsKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴 DeepSeek API Key"></label><div class="action-row"><button id="saveDs" class="secondary" type="button">保存 Key</button></div></details>
-  <label class="field-label">选题方向<input id="niche" class="wide-input" type="text" value="日常美妆、低饱和妆容、通勤彩妆"></label>
-  <div class="action-row"><button id="btnTopics" class="primary" type="button">AI 生成 10 个选题</button></div>
-  <div id="topicList" class="topic-list"><p class="empty-note">生成后的选题会显示在这里，退出重开仍保留最近结果。</p></div>
-</div></section>
-<section id="pane-copy" class="pane"><div class="pane-body">
-  <h1 class="pane-title">笔记文案</h1><p class="pane-desc">文案与海报要点一起生成，所有内容都能继续手动修改。</p>
-  <label class="field-label">选题<input id="copyTopic" class="wide-input" type="text" placeholder="例如：YSL 粉管唇膏 #7B"></label>
-  <label class="field-label">官方商品名<input id="copyProduct" class="wide-input" type="text" placeholder="品牌 + 系列 + 产品名 + 色号"></label>
-  <div class="action-row"><button id="btnCopy" class="primary" type="button">生成笔记与海报要点</button></div>
-  <label class="field-label">笔记标题<input id="noteTitle" class="wide-input" type="text"></label>
-  <label class="field-label">正文<textarea id="noteBody"></textarea></label>
-  <label class="field-label">话题标签<input id="noteTags" class="wide-input" type="text"></label>
-  <label class="field-label">海报卖点（用 / 分隔）<input id="notePoints" class="wide-input" type="text" value="轻透润色 / 滋润柔滑 / 日常百搭"></label>
-  <div class="action-row"><button id="copyAll" class="secondary" type="button">复制完整文案</button><button id="goPoster" class="primary" type="button">去做图</button></div>
-</div></section>
-<section id="pane-poster" class="pane"><div class="pane-body">
-  <h1 class="pane-title">参考风格做图</h1><p class="pane-desc">本地套用参考图的排版结构，生成 1080×1440 普通 JPG。无需额外生图 API。</p>
-  <div id="posterTemplates" class="segmented" role="group" aria-label="海报模板"><button type="button" data-value="cover" class="active">封面</button><button type="button" data-value="color">色号解析</button><button type="button" data-value="wear">上妆对比</button><button type="button" data-value="fit">适合人群</button></div>
-  <div class="poster-layout"><div>
-    <div class="poster-frame"><canvas id="posterPreview" width="540" height="720" aria-label="海报实时预览"></canvas></div>
-    <div class="action-row"><button id="exportPoster" class="primary" type="button">保存海报到相册</button><button id="copyPrompt" class="secondary" type="button">复制 AI 出图指令</button></div>
-  </div><div>
-    <div class="action-row"><button id="posterProductBtn" class="secondary" type="button">导入产品图</button><button id="posterPersonBtn" class="secondary" type="button">导入人物图</button><button id="posterDetailBtn" class="secondary" type="button">导入细节图</button></div>
-    <p id="assetStatus" class="asset-status">尚未导入做图素材</p>
-    <label class="field-label">海报主标题<input id="posterTitle" class="wide-input" type="text" value="低饱和裸粉"></label>
-    <label class="field-label">副标题<input id="posterSubtitle" class="wide-input" type="text" value="不浓不艳，刚刚好的日常氛围感"></label>
-    <label class="field-label">三个要点<input id="posterPoints" class="wide-input" type="text" value="轻透润色 / 滋润柔滑 / 日常百搭"></label>
-    <p class="mini-note">封面优先使用人物图与产品图；色号解析、上妆对比最多取 3 张细节图；适合人群使用产品图作背景。</p>
-  </div></div>
-</div></section>
-</div>
-<div id="exportBar" class="export-bar"><div class="export-inner"><button id="exportAll" class="secondary" type="button">导出全部</button><button id="exportCurrent" class="primary" type="button">保存当前到相册</button></div></div>
-<nav class="tabbar" aria-label="主要功能"><button type="button" data-pane="topic">选题</button><button type="button" data-pane="copy">文案</button><button type="button" data-pane="poster">做图</button><button type="button" data-pane="edit" class="active">修图</button></nav>
+<section id="pane-find" class="pane">
+<div class="head"><h1>找商品参考图</h1><p>商品名会由选题自动带入，可修改后再搜索。</p></div>
+<div class="card"><h2>商品全名</h2><input id="product" class="wide" type="text" placeholder="品牌 + 系列 + 产品名 + 色号"><div class="row"><button id="copyProduct" class="secondary" type="button">复制商品名</button><button id="findImages" class="primary" type="button">搜索公开图库</button></div><p id="findStatus" class="status"></p><div id="foundImages" class="search-grid"></div></div>
+<div class="card"><h2>去平台找图</h2><p class="hint">优先尝试打开对应 App；未安装时打开网页搜索。</p><div class="row"><button class="secondary appJump" data-app="taobao" type="button">淘宝搜</button><button class="secondary appJump" data-app="dewu" type="button">得物搜</button><button class="secondary appJump" data-app="xhs" type="button">小红书搜</button></div></div>
+<div class="card"><h2>锁定参考图</h2><p class="hint">公开图库结果不一定是官方图，请核对来源、包装和色号，也可以手动上传。</p><div class="row"><button id="pickProduct" class="secondary" type="button">从相册上传商品图</button></div><input id="productFile" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"><div id="productPreview" class="preview-product hidden"><img id="productImg" alt="商品参考图"><div id="productMeta"></div></div><label class="field">固定人物参考图链接（可选）<input id="personUrl" type="text" placeholder="GitHub / jsDelivr 图片直链"></label><p class="hint" style="margin-top:8px">图 1 指令会带上这个链接；使用他人照片前请确认已获得授权。</p><div class="row"><button id="toPrompt" class="primary" type="button">下一步：生成文案与四图指令</button></div></div>
+</section>
+<section id="pane-prompt" class="pane">
+<div class="head"><h1>发给 AI 的文案与代码</h1><p>先生成笔记，再让四张图统一服从商品外观、文案和参考版式。</p></div>
+<div class="card"><h2>当前任务</h2><div id="taskSummary" class="hint"></div><div class="row"><button id="generateAll" class="primary" type="button">DeepSeek 直接生成</button><button id="copyTask" class="secondary" type="button">复制完整任务指令</button></div><p id="promptStatus" class="status"></p></div>
+<div id="noteArea" class="hidden"><div class="card"><h2>笔记文案（可修改）</h2><label class="field">标题<input id="noteTitle" type="text"></label><label class="field">正文<textarea id="noteBody"></textarea></label><label class="field">标签<input id="noteTags" type="text"></label><div class="row"><button id="copyNote" class="secondary" type="button">复制完整文案</button><button id="refreshShots" class="secondary" type="button">按修改后的文案刷新四图指令</button></div></div><div class="card"><h2>四张图的出图指令</h2><p class="hint">发给生图 AI 时同时附上商品参考图；图 1 再附固定人物照片。文字以你修改后的文案为准。</p><div id="shotList"></div><div class="row"><button id="copyAllShots" class="primary" type="button">复制全部四图指令</button></div></div></div>
+</section>
+<section id="pane-edit" class="pane">
+<div class="head"><h1>普通图片导出</h1><p>选择图片和设备风格，在本地重新绘制并导出 JPG。</p></div>
+<div class="notice">设备选项仅表示调色与质感风格，不会写入手机或相机型号，也不能把图片变成该设备的原相机实拍。导出图片不携带原图 EXIF，不伪造拍摄来源。</div>
+<div id="emptyEditor" class="drop"><strong>导入一张或多张图片</strong><span>支持 JPG、PNG、WebP，最多 20 张</span><button id="pickEmpty" class="primary" type="button">选择图片</button></div>
+<div id="editor" class="hidden"><div class="workspace"><div><div class="stage-wrap"><div id="stage" class="stage"><canvas id="preview" width="540" height="720"></canvas></div></div><p class="hint" style="text-align:center;margin-top:7px">拖动调整构图 · 双击恢复居中</p><div id="thumbs" class="thumbs"></div></div><div>
+<div class="card"><h2>设备风格（不是 EXIF）</h2><select id="deviceStyle" class="wide"><option value="natural">自然原图风格</option><option value="iphone">iPhone 明快风格</option><option value="samsung">Samsung 鲜艳风格</option><option value="huawei">Huawei 清透风格</option><option value="sony">Sony 微单中性风格</option><option value="canon">Canon 微单柔肤风格</option><option value="fujifilm">Fujifilm 微单柔和风格</option></select><p class="hint" style="margin-top:8px">只改变色彩、对比度、锐化和颗粒，不修改拍摄设备信息。</p></div>
+<div class="card"><h2>比例</h2><div id="ratios" class="segmented"><button data-value="3:4" class="active" type="button">3:4</button><button data-value="4:5" type="button">4:5</button><button data-value="1:1" type="button">1:1</button><button data-value="original" type="button">原比例</button></div></div>
+<div class="card"><h2>细节微调</h2><div id="sliders"><label class="slider"><span>亮度</span><input data-key="exposure" type="range" min="-30" max="30"><output></output></label><label class="slider"><span>对比</span><input data-key="contrast" type="range" min="-25" max="25"><output></output></label><label class="slider"><span>饱和</span><input data-key="saturation" type="range" min="-30" max="30"><output></output></label><label class="slider"><span>色温</span><input data-key="temperature" type="range" min="-25" max="25"><output></output></label><label class="slider"><span>锐化</span><input data-key="sharpen" type="range" min="0" max="35"><output></output></label><label class="slider"><span>颗粒</span><input data-key="grain" type="range" min="0" max="10"><output></output></label></div><div class="row"><button id="resetEdit" class="secondary" type="button">重置当前风格</button><button id="addMore" class="secondary" type="button">继续导入</button></div></div>
+<div class="card"><h2>导出与备份</h2><label class="field">JPG 质量<input id="quality" type="range" min="80" max="100" value="93"></label><p id="qualityOut" class="hint">93%</p><label class="check"><input id="repoSync" type="checkbox">导出后备份到原仓库</label><p class="hint">保存到 photo-export/exports/，默认关闭；只上传处理后的 JPG。</p></div>
+</div></div><div class="export-actions"><div class="row"><button id="exportAll" class="secondary" type="button">导出全部</button><button id="exportCurrent" class="primary" type="button">保存当前到相册</button></div></div></div>
 <input id="fileInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-<input id="posterProductInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"><input id="posterPersonInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"><input id="posterDetailInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+</section>
+</div>
+<nav class="tabbar"><button class="active" data-pane="topic" type="button">① 选题</button><button data-pane="find" type="button">② 找图</button><button data-pane="prompt" type="button">③ AI 代码</button><button data-pane="edit" type="button">④ 图片</button></nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 "use strict";
-var $=function(id){return document.getElementById(id)};
-var preview=$("preview"),ctx=preview.getContext("2d",{willReadFrequently:true});
-var items=[],activeId=null,nextId=1,renderQueued=false,busy=false,currentPane="edit";
-try{var savedRepo=JSON.parse(localStorage.getItem("xhs_photo_repo_cfg")||"{}");$("repoToken").value=savedRepo.token||"";$("repoSync").checked=!!savedRepo.sync}catch(e){}
-$("saveRepo").addEventListener("click",function(){var token=$("repoToken").value.trim(),sync=$("repoSync").checked;if(sync&&!token){toast("开启备份前请先粘贴 Token");return}localStorage.setItem("xhs_photo_repo_cfg",JSON.stringify({token:token,sync:sync}));toast("备份设置已保存在本机")});
-var settings={ratio:"3:4",preset:"clear",exposure:5,contrast:2,saturation:-3,temperature:0,sharpen:10,grain:0,resolution:1080,quality:93};
-var presets={
- clear:{exposure:5,contrast:2,saturation:-3,temperature:0,sharpen:10,grain:0},
- pink:{exposure:7,contrast:-3,saturation:-5,temperature:7,sharpen:9,grain:1},
- cool:{exposure:6,contrast:2,saturation:-7,temperature:-10,sharpen:12,grain:1},
- cream:{exposure:7,contrast:-6,saturation:-4,temperature:10,sharpen:8,grain:2}
-};
-var toastTimer;
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
-function active(){for(var i=0;i<items.length;i++)if(items[i].id===activeId)return items[i];return null}
-function showEditor(){var on=items.length>0;$("intro").classList.toggle("hidden",on);$("editor").classList.toggle("on",on);$("exportBar").classList.toggle("on",on&&currentPane==="edit");$("addTop").classList.toggle("hidden",!on||currentPane!=="edit")}
-function switchPane(name){currentPane=name;document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("active",p.id==="pane-"+name)});document.querySelectorAll(".tabbar button").forEach(function(b){b.classList.toggle("active",b.dataset.pane===name)});showEditor();window.scrollTo(0,0);if(name==="poster")renderPoster()}
+var $=function(id){return document.getElementById(id)},REPO="1464356758/xiaohongshuXM";
+var toastTimer;function toast(s){var t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clean(s){return String(s==null?"":s).replace(/\\r\\n/g,"\n").replace(/\\n/g,"\n").replace(/\\t/g,"\t")}
+function store(k,v){try{localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v))}catch(e){}}
+function read(k,f){try{var v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}}
+function copyText(s,btn){function done(){toast("已复制");if(btn){var old=btn.textContent;btn.textContent="已复制 ✓";setTimeout(function(){btn.textContent=old},1300)}}function fallback(){var t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){toast("复制失败，请长按文本复制")}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,fallback);else fallback()}
+function switchPane(n){document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("active",p.id==="pane-"+n)});document.querySelectorAll(".tabbar button").forEach(function(b){b.classList.toggle("active",b.dataset.pane===n)});window.scrollTo(0,0);if(n==="prompt")updateTask()}
 document.querySelectorAll(".tabbar button").forEach(function(b){b.addEventListener("click",function(){switchPane(b.dataset.pane)})});
-function pick(){if(!busy)$("fileInput").click()}
-$("pickEmpty").addEventListener("click",pick);$("addTop").addEventListener("click",pick);
-$("fileInput").addEventListener("change",function(e){loadFiles(Array.prototype.slice.call(e.target.files||[]));e.target.value=""});
-function loadFiles(files){
- var accepted=files.filter(function(f){return /^image\/(jpeg|png|webp)$/.test(f.type)});
- if(!accepted.length){toast("请选择 JPG、PNG 或 WebP 图片");return}
- if(items.length+accepted.length>20){toast("一次最多保留 20 张，请减少导入数量");return}
- var loaded=0;
- accepted.forEach(function(file){
-  var url=URL.createObjectURL(file),img=new Image();
-  img.onload=function(){items.push({id:nextId++,name:file.name.replace(/\.[^.]+$/,""),img:img,url:url,offsetX:0,offsetY:0});loaded++;if(!activeId)activeId=items[0].id;renderThumbs();showEditor();queueRender();if(loaded===accepted.length)toast("已导入 "+loaded+" 张图片")};
-  img.onerror=function(){URL.revokeObjectURL(url);loaded++;toast("图片无法读取："+file.name)};img.src=url;
- });
-}
-function renderThumbs(){
- var box=$("thumbs");box.textContent="";
- items.forEach(function(it){
-  var wrap=document.createElement("div");wrap.className="thumb"+(it.id===activeId?" active":"");
-  var select=document.createElement("button");select.type="button";select.className="thumb-select";select.setAttribute("aria-label","编辑 "+it.name);
-  var im=document.createElement("img");im.src=it.img.src;im.alt="";select.appendChild(im);select.addEventListener("click",function(){activeId=it.id;renderThumbs();queueRender()});
-  var remove=document.createElement("button");remove.type="button";remove.className="thumb-remove";remove.textContent="×";remove.setAttribute("aria-label","移除 "+it.name);
-  remove.addEventListener("click",function(){removeItem(it.id)});wrap.appendChild(select);wrap.appendChild(remove);box.appendChild(wrap);
- });showEditor();
-}
-function removeItem(id){
- var idx=-1;for(var i=0;i<items.length;i++)if(items[i].id===id)idx=i;if(idx<0)return;
- if(items[idx].url)URL.revokeObjectURL(items[idx].url);items.splice(idx,1);if(activeId===id)activeId=items.length?items[Math.min(idx,items.length-1)].id:null;
- renderThumbs();queueRender();toast("已移除图片");
-}
-function outputSize(it,ratio,base){
- var sw=it.img.naturalWidth,sh=it.img.naturalHeight,w=base,h=base;
- if(ratio==="3:4")h=Math.round(base*4/3);else if(ratio==="4:5")h=Math.round(base*5/4);else if(ratio==="1:1")h=base;
- else{if(sw>=sh){h=base;w=Math.round(base*sw/sh)}else{w=base;h=Math.round(base*sh/sw)}}
- return{w:w,h:h};
-}
-function drawBase(canvas,it,scaleRatio){
- var c=canvas.getContext("2d",{willReadFrequently:true}),W=canvas.width,H=canvas.height,img=it.img;
- var scale=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
- var maxX=Math.max(0,(dw-W)/2),maxY=Math.max(0,(dh-H)/2);
- var dx=(W-dw)/2+it.offsetX*maxX,dy=(H-dh)/2+it.offsetY*maxY;
- c.fillStyle="#f8f8f8";c.fillRect(0,0,W,H);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
- c.filter="brightness("+(1+settings.exposure/100)+") contrast("+(1+settings.contrast/100)+") saturate("+(1+settings.saturation/100)+")";
- c.drawImage(img,dx,dy,dw,dh);c.filter="none";
- if(settings.temperature!==0||settings.grain>0||settings.sharpen>0)processPixels(c,W,H,scaleRatio||1);
- return canvas;
-}
-function processPixels(c,W,H,scaleRatio){
- var src=c.getImageData(0,0,W,H),data=src.data,out=new Uint8ClampedArray(data),temp=settings.temperature*1.15;
- var x,y,i,r,g,b;
- for(y=0;y<H;y++)for(x=0;x<W;x++){i=(y*W+x)*4;
-  if(settings.grain>0){var n=((Math.imul(x+1,374761393)^Math.imul(y+1,668265263))>>>0)%1000/999-.5;var noise=n*settings.grain*2.2;
-   data[i]+=noise;data[i+1]+=noise;data[i+2]+=noise}
-  data[i]+=temp;data[i+2]-=temp;
- }
- var amount=settings.sharpen/100/Math.max(1,scaleRatio*.65);
- if(amount>0&&W>2&&H>2){for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){i=(y*W+x)*4;for(var ch=0;ch<3;ch++){
-  var k=i+ch,v=(1+4*amount)*data[k]-amount*(data[k-4]+data[k+4]+data[k-W*4]+data[k+W*4]);out[k]=v}}}
- else out.set(data);
- if(amount>0){for(y=0;y<H;y++){for(x=0;x<W;x++){if(y===0||x===0||y===H-1||x===W-1){i=(y*W+x)*4;out[i]=data[i];out[i+1]=data[i+1];out[i+2]=data[i+2];out[i+3]=data[i+3]}}}}
- src.data.set(out);c.putImageData(src,0,0);
-}
-function queueRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(function(){renderQueued=false;renderPreview()})}
-function renderPreview(){
- var it=active();if(!it){ctx.clearRect(0,0,preview.width,preview.height);return}
- var ratio=settings.ratio==="original"?(it.img.naturalWidth/it.img.naturalHeight):(settings.ratio==="3:4"?.75:settings.ratio==="4:5"?.8:1);
- var H=720,W=Math.round(H*ratio);if(W>720){W=720;H=Math.round(W/ratio)}
- preview.width=W;preview.height=H;$("stage").style.aspectRatio=W+"/"+H;drawBase(preview,it,.5);
-}
-function syncControls(){
- document.querySelectorAll("#ratios button").forEach(function(b){b.classList.toggle("active",b.dataset.value===settings.ratio)});
- document.querySelectorAll("#presets button").forEach(function(b){b.classList.toggle("active",b.dataset.value===settings.preset)});
- document.querySelectorAll("#resolution button").forEach(function(b){b.classList.toggle("active",Number(b.dataset.value)===settings.resolution)});
- document.querySelectorAll("#sliders input").forEach(function(inp){inp.value=settings[inp.dataset.key];inp.nextElementSibling.textContent=inp.value});
- $("quality").value=settings.quality;$("qualityOut").textContent=settings.quality+"%";
-}
-document.querySelectorAll("#ratios button").forEach(function(b){b.addEventListener("click",function(){settings.ratio=b.dataset.value;syncControls();queueRender()})});
-document.querySelectorAll("#presets button").forEach(function(b){b.addEventListener("click",function(){settings.preset=b.dataset.value;var p=presets[settings.preset];Object.keys(p).forEach(function(k){settings[k]=p[k]});syncControls();queueRender()})});
-document.querySelectorAll("#resolution button").forEach(function(b){b.addEventListener("click",function(){settings.resolution=Number(b.dataset.value);syncControls()})});
-document.querySelectorAll("#sliders input").forEach(function(inp){inp.addEventListener("input",function(){settings[inp.dataset.key]=Number(inp.value);inp.nextElementSibling.textContent=inp.value;queueRender()})});
-$("quality").addEventListener("input",function(){settings.quality=Number(this.value);$("qualityOut").textContent=this.value+"%"});
-$("resetCrop").addEventListener("click",function(){var it=active();if(it){it.offsetX=0;it.offsetY=0;queueRender();toast("构图已居中")}});
-$("resetAll").addEventListener("click",function(){var ratio=settings.ratio,resolution=settings.resolution,quality=settings.quality;settings={ratio:ratio,preset:"clear",exposure:5,contrast:2,saturation:-3,temperature:0,sharpen:10,grain:0,resolution:resolution,quality:quality};var it=active();if(it){it.offsetX=0;it.offsetY=0}syncControls();queueRender();toast("已恢复清透预设")});
-var drag=null;
-$("stage").addEventListener("pointerdown",function(e){if(!active())return;drag={x:e.clientX,y:e.clientY,ox:active().offsetX,oy:active().offsetY};this.setPointerCapture(e.pointerId)});
-$("stage").addEventListener("pointermove",function(e){if(!drag||!active())return;var rect=this.getBoundingClientRect(),it=active();it.offsetX=Math.max(-1,Math.min(1,drag.ox+(e.clientX-drag.x)/rect.width*2));it.offsetY=Math.max(-1,Math.min(1,drag.oy+(e.clientY-drag.y)/rect.height*2));queueRender()});
-$("stage").addEventListener("pointerup",function(){drag=null});$("stage").addEventListener("pointercancel",function(){drag=null});$("stage").addEventListener("dblclick",function(){var it=active();if(it){it.offsetX=0;it.offsetY=0;queueRender()}});
-function blobToBase64(blob){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(String(r.result).split(",")[1])};r.onerror=reject;r.readAsDataURL(blob)})}
-function saveBlob(blob,name){return new Promise(function(resolve,reject){
- if(window.AndroidBridge&&window.AndroidBridge.saveImage){blobToBase64(blob).then(function(b64){try{var ok=window.AndroidBridge.saveImage(b64,name);if(ok===false)reject(new Error("原生保存失败"));else resolve()}catch(e){reject(e)}},reject);return}
- var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);resolve()},800);
-})}
-function renderExport(it){var size=outputSize(it,settings.ratio,settings.resolution),canvas=document.createElement("canvas");canvas.width=size.w;canvas.height=size.h;drawBase(canvas,it,size.w/1080);return new Promise(function(resolve,reject){canvas.toBlob(function(b){if(b)resolve(b);else reject(new Error("JPG 编码失败"))},"image/jpeg",settings.quality/100)})}
-async function backupBlob(blob,name){var content=await blobToBase64(blob),token=$("repoToken").value.trim();var res=await fetch("https://api.github.com/repos/1464356758/xiaohongshuXM/contents/photo-export/exports/"+name,{method:"PUT",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"备份普通图片 "+name,content:content,branch:"main"})});if(!res.ok)throw new Error("仓库备份失败 "+res.status)}
-function timeName(index){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};return "CLEAR_"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+(index?"_"+String(index+1).padStart(2,"0"):"")+".jpg"}
-async function exportImages(all){
- if(busy||!items.length)return;busy=true;var btn=all?$("exportAll"):$("exportCurrent"),old=btn.textContent;btn.disabled=true;btn.textContent="正在处理…";
- try{var list=all?items.slice():[active()],nativeSave=!!(window.AndroidBridge&&window.AndroidBridge.saveImage),sync=$("repoSync").checked,backupErrors=0;if(sync&&!$("repoToken").value.trim())throw new Error("missing token");for(var i=0;i<list.length;i++){btn.textContent="正在处理 "+(i+1)+"/"+list.length;var blob=await renderExport(list[i]),name=timeName(all?i:0);await saveBlob(blob,name);if(sync){btn.textContent="正在备份 "+(i+1)+"/"+list.length;try{await backupBlob(blob,name)}catch(e){backupErrors++}}}toast(backupErrors?"图片已导出，"+backupErrors+" 张仓库备份失败":(all?(nativeSave?"已导出 "+list.length+" 张普通 JPG":"已开始下载 "+list.length+" 张普通 JPG"):(nativeSave?"已保存普通 JPG 到相册":"已下载普通 JPG"))+(sync?"，仓库备份完成":""))}
- catch(e){toast(e.message==="missing token"?"请先粘贴 Token 并保存备份设置":"导出失败，请减少图片或改用标准精度")}finally{busy=false;btn.disabled=false;btn.textContent=old}
-}
+var oldCfg=read("xhs_tool_cfg",{}),repoCfg=read("xhs_photo_repo_cfg",{});$("dsKey").value=localStorage.getItem("xhs_photo_ds_key")||oldCfg.dsKey||"";$("ghToken").value=repoCfg.token||oldCfg.ghToken||"";
+$("saveCfg").addEventListener("click",function(){store("xhs_photo_ds_key",$("dsKey").value.trim());store("xhs_photo_repo_cfg",{token:$("ghToken").value.trim(),sync:$("repoSync").checked});store("xhs_tool_cfg",{dsKey:$("dsKey").value.trim(),ghToken:$("ghToken").value.trim(),ghRepo:REPO});toast("设置已保存在本机")});
+function saveWork(){store("xhs_photo_work",{topic:$("topic").value,product:$("product").value,personUrl:$("personUrl").value,noteTitle:$("noteTitle").value,noteBody:$("noteBody").value,noteTags:$("noteTags").value,shots:currentShots})}
+var work=read("xhs_photo_work",{}),currentShots=Array.isArray(work.shots)?work.shots:[];["topic","product","personUrl","noteTitle","noteBody","noteTags"].forEach(function(id){$(id).value=work[id]||"";$(id).addEventListener("input",function(){saveWork();if(id==="topic"||id==="product")updateTask()})});
+function currentProduct(){return $("product").value.trim()||$("topic").value.trim()||"目标商品"}
+async function aiJSON(prompt){var key=$("dsKey").value.trim();if(!key)throw new Error("请先在选题页设置里粘贴 DeepSeek Key");var r=await fetch("https://api.deepseek.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"deepseek-chat",temperature:.85,response_format:{type:"json_object"},messages:[{role:"system",content:"你是小红书美妆编辑，只输出合法 JSON，不编造商品功效或型号。"},{role:"user",content:prompt}]})});if(!r.ok)throw new Error("DeepSeek 请求失败 "+r.status);var d=await r.json(),text=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;if(!text)throw new Error("AI 没有返回内容");return JSON.parse(text.replace(/^```json\s*|\s*```$/g,""))}
+function b64text(s){return btoa(unescape(encodeURIComponent(s)))}
+async function ghRead(path){var token=$("ghToken").value.trim();if(!token)throw new Error("请先保存 GitHub Token");var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path+"?ref=main",{headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json"}});if(r.status===404)return null;if(!r.ok)throw new Error("GitHub 读取失败 "+r.status);var d=await r.json(),bin=atob(String(d.content||"").replace(/\n/g,"")),bytes=Uint8Array.from(bin,function(c){return c.charCodeAt(0)});return{text:new TextDecoder().decode(bytes),sha:d.sha}}
+async function ghWrite(path,text,sha,message){var token=$("ghToken").value.trim(),body={message:message,content:b64text(text),branch:"main"};if(sha)body.sha=sha;var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method:"PUT",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("GitHub 写入失败 "+r.status);return true}
+async function usedTopics(){var f=await ghRead("topics.md");if(!f)return[];return f.text.split("\n").filter(function(l){return l.indexOf("- ")===0}).map(function(l){return l.slice(2).split(" ｜")[0]})}
+function topicPrompt(used){var d=new Date();return"今天是"+d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日。围绕“"+$("niche").value+"”给出10个适合小红书的具体美妆单品选题。每个必须真实存在，包含品牌、官方系列、产品名、具体色号或规格；品类和价格有梯度，不写合集或教程。product 是可用于电商搜索的官方全名，不加测评推荐等修饰。"+(used.length?"避开这些已做选题："+used.join("、")+"。":"")+"输出 {\"topics\":[{\"title\":\"有吸引力的小红书标题\",\"reason\":\"一句话理由\",\"product\":\"品牌+系列+产品名+#色号\"}]}"}
+var topics=read("xhs_photo_topics",[]),favs=read("xhs_favs",[]);function isFav(t){return favs.some(function(x){return x.title===t.title})}function toggleFav(t){var i=favs.findIndex(function(x){return x.title===t.title});if(i>=0)favs.splice(i,1);else favs.unshift({title:t.title,product:t.product||"",reason:t.reason||""});store("xhs_favs",favs);renderTopics();renderFavs()}
+function pickTopic(t){$("topic").value=t.title;$("product").value=t.product||t.title;saveWork();switchPane("find");$("findStatus").textContent="商品名已带入，可以开始找图";$("findStatus").className="status ok"}
+function topicNode(t,favMode){var d=document.createElement("div");d.className="topic";d.innerHTML='<div class="t">'+esc(t.title)+'</div>'+(t.reason?'<div class="r">'+esc(t.reason)+'</div>':"")+'<div class="p">'+esc(t.product||"")+'</div>';var s=document.createElement("button");s.type="button";s.className="star"+(favMode||isFav(t)?" on":"");s.textContent=favMode||isFav(t)?"★":"☆";s.title=favMode?"取消收藏":"收藏";s.addEventListener("click",function(e){e.stopPropagation();if(favMode){favs=favs.filter(function(x){return x.title!==t.title});store("xhs_favs",favs);renderFavs();renderTopics()}else toggleFav(t)});d.appendChild(s);d.addEventListener("click",function(){pickTopic(t)});return d}
+function renderTopics(){var b=$("topicList");b.textContent="";if(!topics.length){b.innerHTML='<p class="empty">生成后显示在这里，退出重开也会保留。</p>';return}topics.forEach(function(t){b.appendChild(topicNode(t,false))})}function renderFavs(){var b=$("favList");b.textContent="";if(!favs.length){b.innerHTML='<p class="empty">还没有收藏。</p>';return}favs.forEach(function(t){b.appendChild(topicNode(t,true))})}
+$("genTopics").addEventListener("click",async function(){var b=this;b.disabled=true;$("topicStatus").textContent="正在生成具体单品选题…";$("topicStatus").className="status";try{var used=[];try{used=await usedTopics()}catch(e){}var d=await aiJSON(topicPrompt(used));topics=(d.topics||[]).filter(function(t){return t&&t.title});if(topics.length!==10)throw new Error("返回选题数量不完整，请重试");store("xhs_photo_topics",topics);renderTopics();$("topicStatus").textContent="已生成 10 个选题；点卡片使用，点星收藏";$("topicStatus").className="status ok"}catch(e){$("topicStatus").textContent=e.message||"生成失败";$("topicStatus").className="status err"}finally{b.disabled=false}});
+async function fetchArchive(){var f=await ghRead("archive.json");if(!f)return{items:[],sha:null};try{var j=JSON.parse(f.text);j.sha=f.sha;return j}catch(e){return{items:[],sha:f.sha}}}
+$("recordTopic").addEventListener("click",async function(){var title=$("topic").value.trim();if(!title){toast("当前没有选题");return}var b=this;b.disabled=true;$("topicStatus").textContent="正在写入已做仓库…";try{var f=await ghRead("topics.md"),lines=f?f.text.split("\n").filter(function(l){return l&&l.indexOf("# 小红书已做选题")<0}):[];if(!lines.some(function(l){return l.indexOf("- "+title+" ")===0}))lines.push("- "+title+" ｜ "+new Date().toISOString().slice(0,10));await ghWrite("topics.md","# 小红书已做选题\n\n"+lines.join("\n")+"\n",f&&f.sha,"选题: "+title);var arc=await fetchArchive(),items=(arc.items||[]).filter(function(x){return x.title!==title});items.unshift({title:title,product:$("product").value.trim(),date:new Date().toISOString().slice(0,10),work:read("xhs_photo_work",{})});await ghWrite("archive.json",JSON.stringify({items:items.slice(0,60)},null,1),arc.sha,"存档: "+title);favs=favs.filter(function(x){return x.title!==title});store("xhs_favs",favs);renderFavs();renderTopics();$("topicStatus").textContent="已记录，文案与四图指令也已存档";$("topicStatus").className="status ok"}catch(e){$("topicStatus").textContent=e.message;$("topicStatus").className="status err"}finally{b.disabled=false}});
+$("loadArchive").addEventListener("click",async function(){var box=$("archiveList");box.innerHTML='<p class="status">读取中…</p>';try{var arc=await fetchArchive();box.textContent="";if(!arc.items||!arc.items.length){box.innerHTML='<p class="empty">还没有已存话题。</p>';return}arc.items.forEach(function(it){var d=document.createElement("div");d.className="topic";d.innerHTML='<div class="t">'+esc(it.title)+'</div><div class="r">'+esc(it.date||"")+' · '+esc(it.product||"")+'</div>';d.addEventListener("click",function(){if(it.work){["topic","product","personUrl","noteTitle","noteBody","noteTags"].forEach(function(id){$(id).value=it.work[id]||""});currentShots=Array.isArray(it.work.shots)?it.work.shots:[];saveWork();renderNote()}else{$("topic").value=it.title||"";$("product").value=it.product||"";saveWork()}switchPane(it.work?"prompt":"find")});box.appendChild(d)})}catch(e){box.innerHTML='<p class="status err">'+esc(e.message)+'</p>'}});
+/* 找图 */
+$("copyProduct").addEventListener("click",function(){var p=$("product").value.trim();if(!p){toast("请先填写商品名");return}copyText(p,this)});
+function setProduct(src,meta){$("productImg").src=src;$("productMeta").textContent=meta||"已锁定商品参考图";$("productPreview").classList.remove("hidden");store("xhs_photo_product_ref",src)}
+try{var savedProduct=localStorage.getItem("xhs_photo_product_ref");if(savedProduct)setProduct(savedProduct,"已恢复上次商品参考图")}catch(e){}
+$("pickProduct").addEventListener("click",function(){$("productFile").click()});$("productFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){setProduct(r.result,"本机上传 · 生图时请一起附上")};r.readAsDataURL(f);this.value=""});
+function openApp(scheme,web){var start=Date.now(),left=false;function hide(){left=true}document.addEventListener("visibilitychange",hide);window.addEventListener("pagehide",hide);window.location.href=scheme;setTimeout(function(){document.removeEventListener("visibilitychange",hide);window.removeEventListener("pagehide",hide);if(!left&&!document.hidden&&Date.now()-start<3000)window.location.href=web},1500)}
+document.querySelectorAll(".appJump").forEach(function(b){b.addEventListener("click",function(){var q=$("product").value.trim();if(!q){toast("请先填写商品名");return}var e=encodeURIComponent(q),a=b.dataset.app;if(a==="taobao")openApp("taobao://s.taobao.com/search?q="+e,"https://s.taobao.com/search?q="+e);if(a==="dewu")openApp("dewu://app.dewu.com/search?keyword="+e,"https://www.dewu.com/search?keyword="+e);if(a==="xhs")openApp("xhsdiscover://search_result?keyword="+e,"https://www.xiaohongshu.com/search_result?keyword="+e)})});
+async function searchOpenverse(q){var r=await fetch("https://api.openverse.org/v1/images/?q="+encodeURIComponent(q+" official")+"&page_size=20");if(!r.ok)throw new Error("Openverse "+r.status);var j=await r.json(),a=(j.results||[]).map(function(x){return{image:x.url,thumb:x.thumbnail||x.url,title:x.title||""}}).filter(function(x){return/^https?:/.test(x.image)});if(!a.length)throw new Error("没有结果");return a}
+async function searchWikimedia(q){var u="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q+" filetype:bitmap")+"&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*",r=await fetch(u);if(!r.ok)throw new Error("Wikimedia "+r.status);var j=await r.json(),p=j.query&&j.query.pages||{},a=Object.keys(p).map(function(k){var i=p[k].imageinfo&&p[k].imageinfo[0];return i?{image:i.url,thumb:i.thumburl||i.url,title:p[k].title||""}:null}).filter(Boolean);if(!a.length)throw new Error("没有结果");return a}
+async function urlToData(url){async function get(u){var r=await fetch(u);if(!r.ok)throw new Error("图片读取失败");var b=await r.blob();return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){res(f.result)};f.onerror=rej;f.readAsDataURL(b)})}try{return await get(url)}catch(e){return get("https://images.weserv.nl/?url="+encodeURIComponent(url.replace(/^https?:\/\//,"")))}}
+$("findImages").addEventListener("click",async function(){var q=$("product").value.trim();if(!q){toast("请先填写商品名");return}var b=this;b.disabled=true;$("foundImages").textContent="";$("findStatus").textContent="正在搜索 Openverse 与 Wikimedia…";$("findStatus").className="status";var a;try{try{a=await searchOpenverse(q)}catch(e){a=await searchWikimedia(q)}a=a.slice(0,9);var grid=$("foundImages");a.forEach(function(it){var img=document.createElement("img");img.alt=it.title;img.src="https://images.weserv.nl/?url="+encodeURIComponent(it.thumb.replace(/^https?:\/\//,""));img.addEventListener("click",async function(){grid.querySelectorAll("img").forEach(function(x){x.classList.remove("selected")});img.classList.add("selected");$("findStatus").textContent="正在取图…";try{var data=await urlToData(it.image);setProduct(data,"公开图库 · 请核对来源："+it.image);$("findStatus").textContent="已锁定参考图，请核对包装与色号";$("findStatus").className="status ok"}catch(e){$("findStatus").textContent="图片源站限制读取，请换一张或手动上传";$("findStatus").className="status err"}});grid.appendChild(img)});$("findStatus").textContent="点图锁定；这些结果不保证是官方图";$("findStatus").className="status"}catch(e){$("findStatus").textContent="公开图库未找到合适结果，请用下方平台搜索或手动上传";$("findStatus").className="status err"}finally{b.disabled=false}});
+$("toPrompt").addEventListener("click",function(){if(!$("topic").value.trim())$("topic").value=currentProduct();saveWork();switchPane("prompt")});
+/* 文案与四图指令 */
+function updateTask(){$("taskSummary").textContent="选题："+($("topic").value||"未填写")+"\n商品："+currentProduct();$("taskSummary").style.whiteSpace="pre-line"}
+function variation(){var actions=["侧身回眸，一手轻托产品","坐在窗边整理耳边头发","微微俯身看向镜头","手拿产品贴近脸颊展示","轻撩头发后自然回头","站在镜前侧身整理袖口"],clothes=["奶油色细针织上衣","简洁白色棉质衬衫","雾粉缎面上衣","浅灰柔软卫衣","黑色修身背心","低饱和米色西装外套"],moods=["放松微笑","清冷自然直视","轻轻闭眼后抬眼","自然说话中的表情","含蓄抿嘴微笑"],places=["晨光卧室窗边","与产品主色呼应的化妆台","柔光咖啡厅一角","简洁浅色居家墙面","低饱和户外街角"];function pick(a){return a[Math.floor(Math.random()*a.length)]}return{action:pick(actions),clothes:pick(clothes),mood:pick(moods),place:pick(places)}}
+function taskInstruction(){var p=currentProduct(),t=$("topic").value.trim()||p,v=variation(),person=$("personUrl").value.trim();return"你是小红书美妆编辑与视觉导演。请围绕选题「"+t+"」和商品「"+p+"」完成一篇真实、自然、不夸大功效的小红书笔记，并设计4张1080×1440竖版配图的详细出图指令。若我附了商品图，包装、Logo、颜色、色号必须严格以图为准。\n\n文案要求：title 20字内；body 180到300字，自然分段，包含质地、妆感、适合与不适合人群；tags 为5到8个标签。\n\n视觉统一：根据商品包装的主色、材质、气质和文案内容决定整体色彩、光线、道具、背景与字体排版，参考精致的小红书美妆海报，不要生搬品牌广告。\n图1：人物与产品封面。人物服装颜色、材质与产品外观及风格协调；本次动作「"+v.action+"」，服装「"+v.clothes+"」，表情「"+v.mood+"」，背景「"+v.place+"」。人物动作不得套用固定模板，下次应能重新变化。画面文字从笔记提炼，包含主标题和不超过3个短卖点。"+(person?"固定人物参考图："+person+"，保持同一张脸，仅改变动作、服装、表情与背景。":"如提供人物照片，保持同一人物身份。")+"\n图2：产品主图＋色号/质地解析。左侧或主体突出完整商品，右侧或下方安排3个试色、质地、细节区域，说明文字必须来自笔记，不虚构。\n图3：上妆/上手对比。用3个不同区域表现浅涂、正常涂、深唇或不同肤色的差异，商品与文案提到的真实色号为依据，文字简洁清晰。\n图4：适合/不适合人群说明卡。产品氛围背景，上下两块说明卡，内容从笔记提炼，不做医疗或绝对功效承诺。\n\n所有图：3:4，真实细腻材质，中文不生成乱码，不添加虚假拍摄机型、EXIF、实拍声明或规避AI识别的要求。\n\n严格返回 JSON：{\"title\":\"\",\"body\":\"\",\"tags\":[\"\"],\"visualStyle\":\"整体视觉风格\",\"shots\":[{\"name\":\"图1 人物产品封面\",\"prompt\":\"可直接发给生图AI的完整中文指令\",\"overlayText\":\"画面文字\"},{\"name\":\"图2 色号质地解析\",\"prompt\":\"\",\"overlayText\":\"\"},{\"name\":\"图3 上妆上手对比\",\"prompt\":\"\",\"overlayText\":\"\"},{\"name\":\"图4 适合人群\",\"prompt\":\"\",\"overlayText\":\"\"}]}"}
+function fallbackShots(){var p=currentProduct(),title=$("noteTitle").value||$("topic").value||p,body=$("noteBody").value,tags=$("noteTags").value,v=variation(),person=$("personUrl").value.trim(),common="商品："+p+"。包装、Logo、颜色和色号以随附商品参考图为准。输出1080×1440、3:4 JPG用途的竖版图片。整体视觉根据商品包装和这篇文案设计："+title+"；"+body+"。画面文字必须准确、简短，不生成乱码，不添加虚假设备参数。";return[{name:"图1｜人物产品封面",prompt:common+"\n人物封面，人物与产品同时出现。服装为「"+v.clothes+"」，色彩材质呼应产品包装；动作「"+v.action+"」，表情「"+v.mood+"」，背景「"+v.place+"」。保留真实皮肤纹理，画面上方主标题「"+title+"」，底部提炼不超过3个卖点。"+(person?"\n固定人物参考图："+person+"。保持同一张脸，只改变动作、服装、表情和背景。":"\n如附人物照片，请保持同一人物身份。")},{name:"图2｜色号质地解析",prompt:common+"\n参考产品解析海报：左侧大幅完整产品，右侧纵向3张试色、质地或包装细节，每块有与笔记一致的短标题和一句说明。背景与产品主色协调。"},{name:"图3｜上妆上手对比",prompt:common+"\n参考上妆对比海报：左侧人物或手部真实妆效，右侧3组浅涂、正常涂、不同唇色/肤色效果对比。突出真实色号与质地，文字来自笔记。"},{name:"图4｜适合与不适合",prompt:common+"\n参考人群说明海报：产品氛围背景，上下两块清晰说明卡，标题为“更适合这样的人”“可能不太适合这样的人”，各3条，内容仅从笔记提炼："+body+"\n标签参考："+tags}]}
+function normalizeShots(a){if(!Array.isArray(a)||a.length<4)return fallbackShots();return a.slice(0,4).map(function(s,i){var base=fallbackShots()[i];return{name:s.name||base.name,prompt:clean(s.prompt||base.prompt)+(s.overlayText?"\n画面文字："+clean(s.overlayText):"")} })}
+function renderNote(){var has=$("noteTitle").value||$("noteBody").value||currentShots.length;$("noteArea").classList.toggle("hidden",!has);var b=$("shotList");b.textContent="";currentShots.forEach(function(s,i){var d=document.createElement("div");d.className="shot";var h=document.createElement("h3");h.textContent=s.name||"图"+(i+1);var p=document.createElement("div");p.className="prompt";p.textContent=s.prompt;var row=document.createElement("div");row.className="row";var btn=document.createElement("button");btn.type="button";btn.className="secondary";btn.textContent="复制图 "+(i+1)+" 指令";btn.addEventListener("click",function(){copyText(s.prompt,btn)});row.appendChild(btn);d.appendChild(h);d.appendChild(p);d.appendChild(row);b.appendChild(d)})}
+$("copyTask").addEventListener("click",function(){copyText(taskInstruction(),this)});$("generateAll").addEventListener("click",async function(){var b=this;b.disabled=true;$("promptStatus").textContent="正在写文案并设计四张图…";$("promptStatus").className="status";try{var d=await aiJSON(taskInstruction());$("noteTitle").value=clean(d.title||"");$("noteBody").value=clean(d.body||"");$("noteTags").value=(Array.isArray(d.tags)?d.tags:String(d.tags||"").split(/[,，\s]+/)).map(function(t){return t?(String(t).charAt(0)==="#"?String(t):"#"+t):""}).filter(Boolean).join(" ");currentShots=normalizeShots(d.shots);saveWork();renderNote();$("promptStatus").textContent="文案与四图指令已生成，可继续修改";$("promptStatus").className="status ok"}catch(e){$("promptStatus").textContent=e.message;$("promptStatus").className="status err"}finally{b.disabled=false}});
+$("refreshShots").addEventListener("click",function(){currentShots=fallbackShots();saveWork();renderNote();toast("已按当前文案重新组合四图指令")});$("copyNote").addEventListener("click",function(){copyText($("noteTitle").value+"\n\n"+$("noteBody").value+"\n\n"+$("noteTags").value,this)});$("copyAllShots").addEventListener("click",function(){copyText(currentShots.map(function(s,i){return"【图"+(i+1)+"】\n"+s.prompt}).join("\n\n"),this)});
+/* 普通图片编辑 */
+var items=[],activeId=null,nextId=1,busy=false,preview=$("preview"),ctx=preview.getContext("2d",{willReadFrequently:true});
+var styleDefs={natural:{exposure:3,contrast:1,saturation:-2,temperature:0,sharpen:8,grain:0},iphone:{exposure:4,contrast:4,saturation:0,temperature:1,sharpen:12,grain:0},samsung:{exposure:4,contrast:6,saturation:8,temperature:0,sharpen:13,grain:0},huawei:{exposure:6,contrast:2,saturation:-2,temperature:-2,sharpen:10,grain:0},sony:{exposure:1,contrast:2,saturation:-4,temperature:0,sharpen:7,grain:1},canon:{exposure:4,contrast:-3,saturation:-3,temperature:4,sharpen:6,grain:1},fujifilm:{exposure:2,contrast:-2,saturation:-6,temperature:3,sharpen:5,grain:2}};
+var settings={ratio:"3:4",style:"natural",resolution:1080,quality:93};Object.assign(settings,styleDefs.natural);
+function active(){for(var i=0;i<items.length;i++)if(items[i].id===activeId)return items[i];return null}
+function syncControls(){document.querySelectorAll("#ratios button").forEach(function(b){b.classList.toggle("active",b.dataset.value===settings.ratio)});document.querySelectorAll("#sliders input").forEach(function(x){x.value=settings[x.dataset.key];x.nextElementSibling.textContent=x.value});$("deviceStyle").value=settings.style;$("quality").value=settings.quality;$("qualityOut").textContent=settings.quality+"%"}
+function showEditor(){var on=items.length>0;$("emptyEditor").classList.toggle("hidden",on);$("editor").classList.toggle("hidden",!on)}
+function loadFiles(files){var accepted=files.filter(function(f){return/^image\/(jpeg|png|webp)$/.test(f.type)});if(!accepted.length){toast("请选择 JPG、PNG 或 WebP");return}if(items.length+accepted.length>20){toast("最多同时保留 20 张");return}var loaded=0;accepted.forEach(function(f){var url=URL.createObjectURL(f),img=new Image();img.onload=function(){items.push({id:nextId++,name:f.name,img:img,url:url,ox:0,oy:0});loaded++;if(!activeId)activeId=items[0].id;renderThumbs();showEditor();queueRender();if(loaded===accepted.length)toast("已导入 "+loaded+" 张")};img.onerror=function(){URL.revokeObjectURL(url);loaded++;toast("图片无法读取："+f.name)};img.src=url})}
+function pickImages(){if(!busy)$("fileInput").click()}$("pickEmpty").addEventListener("click",pickImages);$("addMore").addEventListener("click",pickImages);$("fileInput").addEventListener("change",function(){loadFiles(Array.prototype.slice.call(this.files||[]));this.value=""});
+function renderThumbs(){var b=$("thumbs");b.textContent="";items.forEach(function(it){var w=document.createElement("div");w.className="thumb"+(it.id===activeId?" active":"");var c=document.createElement("button");c.type="button";c.className="choose";c.setAttribute("aria-label","编辑 "+it.name);var im=document.createElement("img");im.src=it.url;c.appendChild(im);c.addEventListener("click",function(){activeId=it.id;renderThumbs();queueRender()});var x=document.createElement("button");x.type="button";x.className="close";x.textContent="×";x.setAttribute("aria-label","移除 "+it.name);x.addEventListener("click",function(){var idx=items.indexOf(it);URL.revokeObjectURL(it.url);items.splice(idx,1);if(activeId===it.id)activeId=items.length?items[Math.min(idx,items.length-1)].id:null;renderThumbs();showEditor();queueRender()});w.appendChild(c);w.appendChild(x);b.appendChild(w)})}
+function drawBase(canvas,it,scaleRatio){var c=canvas.getContext("2d",{willReadFrequently:true}),W=canvas.width,H=canvas.height,img=it.img,s=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s,mx=Math.max(0,(dw-W)/2),my=Math.max(0,(dh-H)/2),dx=(W-dw)/2+it.ox*mx,dy=(H-dh)/2+it.oy*my;c.fillStyle="#fff";c.fillRect(0,0,W,H);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.filter="brightness("+(1+settings.exposure/100)+") contrast("+(1+settings.contrast/100)+") saturate("+(1+settings.saturation/100)+")";c.drawImage(img,dx,dy,dw,dh);c.filter="none";processPixels(c,W,H,scaleRatio||1);return canvas}
+function processPixels(c,W,H,sr){var src=c.getImageData(0,0,W,H),d=src.data,out=new Uint8ClampedArray(d),temp=settings.temperature*1.15,x,y,i;for(y=0;y<H;y++)for(x=0;x<W;x++){i=(y*W+x)*4;if(settings.grain>0){var n=((Math.imul(x+1,374761393)^Math.imul(y+1,668265263))>>>0)%1000/999-.5,noise=n*settings.grain*2.2;d[i]+=noise;d[i+1]+=noise;d[i+2]+=noise}d[i]+=temp;d[i+2]-=temp}var a=settings.sharpen/100/Math.max(1,sr*.65);if(a>0&&W>2&&H>2){for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){i=(y*W+x)*4;for(var ch=0;ch<3;ch++){var k=i+ch;out[k]=(1+4*a)*d[k]-a*(d[k-4]+d[k+4]+d[k-W*4]+d[k+W*4])}}}else out.set(d);if(a>0)for(y=0;y<H;y++)for(x=0;x<W;x++)if(y===0||x===0||y===H-1||x===W-1){i=(y*W+x)*4;out[i]=d[i];out[i+1]=d[i+1];out[i+2]=d[i+2];out[i+3]=d[i+3]}src.data.set(out);c.putImageData(src,0,0)}
+function queueRender(){requestAnimationFrame(renderPreview)}function renderPreview(){var it=active();if(!it){ctx.clearRect(0,0,preview.width,preview.height);return}var ratio=settings.ratio==="original"?it.img.naturalWidth/it.img.naturalHeight:settings.ratio==="3:4"?.75:settings.ratio==="4:5"?.8:1,H=720,W=Math.round(H*ratio);if(W>720){W=720;H=Math.round(W/ratio)}preview.width=W;preview.height=H;$("stage").style.aspectRatio=W+"/"+H;drawBase(preview,it,.5)}
+$("deviceStyle").addEventListener("change",function(){settings.style=this.value;Object.assign(settings,styleDefs[settings.style]);syncControls();queueRender();toast("已应用视觉风格，未修改设备元数据")});document.querySelectorAll("#ratios button").forEach(function(b){b.addEventListener("click",function(){settings.ratio=b.dataset.value;syncControls();queueRender()})});document.querySelectorAll("#sliders input").forEach(function(x){x.addEventListener("input",function(){settings[x.dataset.key]=Number(x.value);x.nextElementSibling.textContent=x.value;queueRender()})});$("quality").addEventListener("input",function(){settings.quality=Number(this.value);$("qualityOut").textContent=this.value+"%"});$("resetEdit").addEventListener("click",function(){Object.assign(settings,styleDefs[settings.style]);var it=active();if(it){it.ox=0;it.oy=0}syncControls();queueRender()});
+var drag=null;$("stage").addEventListener("pointerdown",function(e){var it=active();if(!it)return;drag={x:e.clientX,y:e.clientY,ox:it.ox,oy:it.oy};this.setPointerCapture(e.pointerId)});$("stage").addEventListener("pointermove",function(e){var it=active();if(!drag||!it)return;var r=this.getBoundingClientRect();it.ox=Math.max(-1,Math.min(1,drag.ox+(e.clientX-drag.x)/r.width*2));it.oy=Math.max(-1,Math.min(1,drag.oy+(e.clientY-drag.y)/r.height*2));queueRender()});$("stage").addEventListener("pointerup",function(){drag=null});$("stage").addEventListener("pointercancel",function(){drag=null});$("stage").addEventListener("dblclick",function(){var it=active();if(it){it.ox=0;it.oy=0;queueRender()}});
+function blob64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}function saveBlob(blob,name){return new Promise(function(res,rej){if(window.AndroidBridge&&window.AndroidBridge.saveImage){blob64(blob).then(function(b){try{window.AndroidBridge.saveImage(b,name)===false?rej(new Error("保存失败")):res()}catch(e){rej(e)}},rej);return}var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);res()},700)})}
+function fileName(i){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};return"PHOTO_"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+(i?"_"+String(i+1).padStart(2,"0"):"")+".jpg"}
+function renderExport(it){var base=1080,w=base,h=base,r=settings.ratio;if(r==="3:4")h=1440;else if(r==="4:5")h=1350;else if(r==="original"){if(it.img.naturalWidth>=it.img.naturalHeight)w=Math.round(base*it.img.naturalWidth/it.img.naturalHeight);else h=Math.round(base*it.img.naturalHeight/it.img.naturalWidth)}var c=document.createElement("canvas");c.width=w;c.height=h;drawBase(c,it,w/1080);return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error("JPG 编码失败"))},"image/jpeg",settings.quality/100)})}
+async function backup(blob,name){var content=await blob64(blob),token=$("ghToken").value.trim();if(!token)throw new Error("missing token");var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/photo-export/exports/"+name,{method:"PUT",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"备份普通图片 "+name,content:content,branch:"main"})});if(!r.ok)throw new Error("仓库备份失败 "+r.status)}
+async function exportImages(all){if(busy||!items.length)return;busy=true;var b=all?$("exportAll"):$("exportCurrent"),old=b.textContent;b.disabled=true;try{var list=all?items.slice():[active()],failed=0;if($("repoSync").checked&&!$("ghToken").value.trim())throw new Error("missing token");for(var i=0;i<list.length;i++){b.textContent="正在处理 "+(i+1)+"/"+list.length;var blob=await renderExport(list[i]),name=fileName(all?i:0);await saveBlob(blob,name);if($("repoSync").checked)try{await backup(blob,name)}catch(e){failed++}}store("xhs_photo_repo_cfg",{token:$("ghToken").value.trim(),sync:$("repoSync").checked});toast(failed?"图片已导出，"+failed+" 张备份失败":window.AndroidBridge?"已保存普通 JPG 到相册":"已开始下载普通 JPG")}catch(e){toast(e.message==="missing token"?"请先填写 GitHub Token":"导出失败，请重试")}finally{busy=false;b.disabled=false;b.textContent=old}}
 $("exportCurrent").addEventListener("click",function(){exportImages(false)});$("exportAll").addEventListener("click",function(){exportImages(true)});
-/* 选题与文案 */
-try{$("dsKey").value=localStorage.getItem("xhs_photo_ds_key")||""}catch(e){}
-$("saveDs").addEventListener("click",function(){localStorage.setItem("xhs_photo_ds_key",$("dsKey").value.trim());toast("DeepSeek Key 已保存在本机")});
-async function aiJSON(prompt){
- var key=$("dsKey").value.trim();if(!key)throw new Error("请先在选题页粘贴 DeepSeek Key");
- var res=await fetch("https://api.deepseek.com/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"deepseek-chat",temperature:.8,response_format:{type:"json_object"},messages:[{role:"system",content:"你是小红书美妆编辑，只输出合法 JSON。"},{role:"user",content:prompt}]})});
- if(!res.ok)throw new Error("DeepSeek 请求失败 "+res.status);var data=await res.json(),text=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;if(!text)throw new Error("AI 没有返回内容");return JSON.parse(text.replace(/^```json\s*|\s*```$/g,""));
-}
-var topicResults=[];try{topicResults=JSON.parse(localStorage.getItem("xhs_photo_topics")||"[]");var lastNote=JSON.parse(localStorage.getItem("xhs_photo_note")||"{}");["copyTopic","copyProduct","noteTitle","noteBody","noteTags","notePoints"].forEach(function(id){if(lastNote[id])$(id).value=lastNote[id]})}catch(e){}
-function renderTopics(){var box=$("topicList");box.textContent="";if(!topicResults.length){box.innerHTML='<p class="empty-note">生成后的选题会显示在这里，退出重开仍保留最近结果。</p>';return}topicResults.forEach(function(t){var row=document.createElement("div");row.className="topic-item";var text=document.createElement("div");text.className="topic-text";text.textContent=t.title;var btn=document.createElement("button");btn.type="button";btn.className="secondary";btn.textContent="使用";btn.addEventListener("click",function(){$("copyTopic").value=t.title;$("copyProduct").value=t.product||"";saveNote();switchPane("copy")});row.appendChild(text);row.appendChild(btn);box.appendChild(row)})}
-function saveNote(){try{var n={};["copyTopic","copyProduct","noteTitle","noteBody","noteTags","notePoints"].forEach(function(id){n[id]=$(id).value});localStorage.setItem("xhs_photo_note",JSON.stringify(n))}catch(e){}}
-$("btnTopics").addEventListener("click",async function(){var b=this,old=b.textContent;b.disabled=true;b.textContent="正在找单品…";try{var d=await aiJSON("围绕“"+$("niche").value+"”给出10个近期适合小红书的具体美妆单品选题。必须是一个明确单品，包含品牌、官方系列、产品名和色号；不要用测评、推荐等词代替商品名。输出 {\"topics\":[{\"title\":\"有吸引力的笔记选题\",\"product\":\"电商官方全名，含#色号\"}]}，不要输出其他字段。");topicResults=(d.topics||[]).map(function(x){return typeof x==="string"?{title:x,product:x}:{title:x.title||"",product:x.product||""}}).filter(function(x){return x.title});if(topicResults.length!==10)throw new Error("返回选题数量不完整，请重试");localStorage.setItem("xhs_photo_topics",JSON.stringify(topicResults));renderTopics();toast("已生成 10 个选题")}catch(e){toast(e.message||"生成失败，请检查 Key 和网络")}finally{b.disabled=false;b.textContent=old}});
-$("btnCopy").addEventListener("click",async function(){var b=this,old=b.textContent;if(!$("copyTopic").value.trim()){toast("请先选择或输入选题");return}b.disabled=true;b.textContent="正在写文案…";try{var d=await aiJSON("为小红书美妆笔记写文案。选题："+$("copyTopic").value+"；官方商品名："+$("copyProduct").value+"。要求自然口语、真实使用感，不虚构功效，不夸大。输出 {\"title\":\"20字内标题\",\"body\":\"120到180字正文，包含真实换行\",\"tags\":\"#美妆 #口红试色 等5个标签\",\"points\":[\"海报要点1\",\"海报要点2\",\"海报要点3\"]}");$("noteTitle").value=String(d.title||"").replace(/\\n/g,"\n");$("noteBody").value=String(d.body||"").replace(/\\n/g,"\n");$("noteTags").value=d.tags||"";$("notePoints").value=(d.points||[]).join(" / ");saveNote();toast("文案已生成，可继续修改")}catch(e){toast(e.message||"文案生成失败")}finally{b.disabled=false;b.textContent=old}});
-function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("已复制")},function(){fallbackCopy(text)})}else fallbackCopy(text)}
-function fallbackCopy(text){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("已复制")}catch(e){toast("复制失败，请长按文本复制")}ta.remove()}
-$("copyAll").addEventListener("click",function(){copyText($("noteTitle").value+"\n\n"+$("noteBody").value+"\n\n"+$("noteTags").value)});
-$("goPoster").addEventListener("click",function(){$("posterTitle").value=$("copyProduct").value||$("copyTopic").value||$("noteTitle").value;$("posterSubtitle").value=$("noteTitle").value;$("posterPoints").value=$("notePoints").value;saveNote();switchPane("poster")});
-/* 本地参考风格海报 */
-var poster={template:"cover",product:null,person:null,details:[]},posterBusy=false;
-function readLocalImage(file){return new Promise(function(resolve,reject){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)){reject(new Error("图片格式不支持"));return}var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){resolve(img)};img.onerror=reject;img.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
-$("posterProductBtn").addEventListener("click",function(){$("posterProductInput").click()});$("posterPersonBtn").addEventListener("click",function(){$("posterPersonInput").click()});$("posterDetailBtn").addEventListener("click",function(){$("posterDetailInput").click()});
-$("posterProductInput").addEventListener("change",async function(){try{poster.product=await readLocalImage(this.files[0]);assetStatus();renderPoster()}catch(e){toast("产品图读取失败")}this.value=""});
-$("posterPersonInput").addEventListener("change",async function(){try{poster.person=await readLocalImage(this.files[0]);assetStatus();renderPoster()}catch(e){toast("人物图读取失败")}this.value=""});
-$("posterDetailInput").addEventListener("change",async function(){try{var fs=Array.prototype.slice.call(this.files||[]).slice(0,3);poster.details=[];for(var i=0;i<fs.length;i++)poster.details.push(await readLocalImage(fs[i]));assetStatus();renderPoster()}catch(e){toast("细节图读取失败")}this.value=""});
-function assetStatus(){$("assetStatus").textContent="产品图："+(poster.product?"已导入":"未导入")+" · 人物图："+(poster.person?"已导入":"未导入")+" · 细节图："+poster.details.length+" 张"}
-document.querySelectorAll("#posterTemplates button").forEach(function(b){b.addEventListener("click",function(){poster.template=b.dataset.value;document.querySelectorAll("#posterTemplates button").forEach(function(x){x.classList.toggle("active",x===b)});renderPoster()})});
-["posterTitle","posterSubtitle","posterPoints"].forEach(function(id){$(id).addEventListener("input",renderPoster)});
-function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
-function imgCover(c,img,x,y,w,h){if(!img){c.fillStyle="rgba(255,255,255,.38)";c.fillRect(x,y,w,h);c.fillStyle="#806b72";c.font='500 28px "PingFang SC","Microsoft YaHei",sans-serif';c.textAlign="center";c.fillText("导入图片",x+w/2,y+h/2);c.textAlign="left";return}var s=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore()}
-function pf(c,size,weight,serif){c.font=(weight||600)+" "+size+"px "+(serif?'"Noto Serif CJK SC","Songti SC","SimSun",serif':'"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif')}
-function wrapText(c,text,x,y,maxWidth,lineHeight,maxLines){var lines=[],line="",chars=String(text||"").split("");for(var i=0;i<chars.length;i++){var test=line+chars[i];if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=chars[i]}else line=test}if(line)lines.push(line);if(maxLines&&lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+"…"}for(i=0;i<lines.length;i++)c.fillText(lines[i],x,y+i*lineHeight);return y+lines.length*lineHeight}
-function points(){return $("posterPoints").value.split(/\s*\/\s*|、/).filter(Boolean).slice(0,3)}
-function posterBase(c){var g=c.createLinearGradient(0,0,1080,1440);g.addColorStop(0,"#f9edf1");g.addColorStop(1,"#e8cbd6");c.fillStyle=g;c.fillRect(0,0,1080,1440);c.fillStyle="rgba(255,255,255,.34)";for(var i=0;i<16;i++){c.beginPath();c.arc((i*193)%1080,(i*317)%1440,45+(i%3)*30,0,Math.PI*2);c.fill()}}
-function drawPosterTo(canvas){var c=canvas.getContext("2d"),s=canvas.width/1080;c.setTransform(s,0,0,s,0,0);c.textBaseline="alphabetic";posterBase(c);var title=$("posterTitle").value||"低饱和裸粉",sub=$("posterSubtitle").value,ps=points();
- if(poster.template==="cover"){if(poster.person)imgCover(c,poster.person,0,0,1080,1440);c.fillStyle="rgba(255,248,250,.82)";c.fillRect(0,0,1080,600);c.fillStyle="#191719";pf(c,82,800,true);wrapText(c,title,52,135,970,100,2);c.fillStyle="#c72d67";pf(c,48,650,true);wrapText(c,sub,55,390,850,62,2);imgCover(c,poster.product,35,660,465,610);for(var i=0;i<ps.length;i++){c.fillStyle="rgba(255,255,255,.9)";rr(c,48,1260+i*56,310,46,23);c.fill();c.fillStyle="#a92857";pf(c,25,700);c.fillText("✓  "+ps[i],70,1291+i*56)}}
- else if(poster.template==="color"){c.fillStyle="#191719";pf(c,76,800,true);wrapText(c,title,48,125,980,92,2);c.fillStyle="#bd2d64";pf(c,36,600);wrapText(c,sub,52,290,920,48,2);imgCover(c,poster.product,25,385,555,995);for(var i=0;i<3;i++){var y=385+i*335,img=poster.details[i]||poster.product;imgCover(c,img,605,y,435,245);c.fillStyle="#b9265e";pf(c,32,750);c.fillText(ps[i]||(["低饱和裸粉","水润透亮","滋润柔滑"][i]),610,y+285);c.fillStyle="#332d30";pf(c,24,500);c.fillText(["不浓不艳，温柔显气色","轻透润色，自然有光泽","上唇顺滑，日常百搭"][i],610,y+322)}}
- else if(poster.template==="wear"){c.fillStyle="rgba(255,255,255,.88)";rr(c,25,25,1030,190,28);c.fill();c.fillStyle="#191719";pf(c,64,800,true);wrapText(c,"上唇效果："+title,55,112,960,72,2);imgCover(c,poster.person,20,245,620,1145);for(var i=0;i<3;i++){var y=245+i*385,img=poster.details[i]||poster.product;imgCover(c,img,665,y,375,265);c.fillStyle="#b9265e";pf(c,34,750);c.fillText(ps[i]||(["浅唇效果","正常唇色","深唇效果"][i]),670,y+310);c.fillStyle="#332d31";pf(c,25,500);c.fillText(["清透裸粉，提亮气色","自然柔和，日常百搭","依然有气色，不突兀"][i],670,y+350)}}
- else{imgCover(c,poster.product,0,0,1080,1440);c.fillStyle="rgba(255,244,248,.72)";c.fillRect(0,0,1080,1440);c.fillStyle="#191719";pf(c,82,800,true);c.fillText("适合 / 不适合",55,145);pf(c,40,500,true);wrapText(c,sub||"先看看你是哪一类",58,220,900,52,2);var labels=["更适合这样的人","可能不太适合这样的人"];for(var card=0;card<2;card++){var y=300+card*480;c.fillStyle="rgba(255,255,255,.91)";rr(c,48,y,840,410,28);c.fill();c.fillStyle="#c93670";rr(c,78,y+30,510,68,28);c.fill();c.fillStyle="#fff8fa";pf(c,36,750);c.fillText(labels[card],110,y+78);c.fillStyle="#342d31";pf(c,29,500);var arr=card===0?["喜欢低饱和、自然提气色","日常通勤、约会、拍照都适合","喜欢水润透亮的妆感"]:["追求高遮盖、显色明显","完全不喜欢光泽妆效","更偏好浓郁、强存在感的唇色"];for(var j=0;j<3;j++){c.fillStyle="#c93670";c.beginPath();c.arc(105,y+150+j*72,10,0,Math.PI*2);c.fill();c.fillStyle="#342d31";c.fillText(arr[j],140,y+161+j*72)}}}
- c.setTransform(1,0,0,1,0,0)}
-function renderPoster(){var c=$("posterPreview");if(c)drawPosterTo(c)}
-$("exportPoster").addEventListener("click",async function(){if(posterBusy)return;if(!poster.product&&!poster.person&&!poster.details.length){toast("请先导入至少一张做图素材");return}posterBusy=true;var b=this,old=b.textContent;b.disabled=true;b.textContent="正在生成…";try{var canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1440;drawPosterTo(canvas);var blob=await new Promise(function(resolve,reject){canvas.toBlob(function(x){x?resolve(x):reject(new Error("编码失败"))},"image/jpeg",.93)}),name=timeName(0);await saveBlob(blob,name);if($("repoSync").checked){if(!$("repoToken").value.trim())throw new Error("missing token");await backupBlob(blob,name)}toast((window.AndroidBridge?"海报已保存到相册":"海报已下载")+($("repoSync").checked?"，仓库备份完成":""))}catch(e){toast(e.message==="missing token"?"请先粘贴仓库 Token":"海报导出失败，请重试")}finally{posterBusy=false;b.disabled=false;b.textContent=old}});
-$("copyPrompt").addEventListener("click",function(){var names={cover:"封面：人物近景与产品组合，左上大标题，底部三个卖点",color:"色号解析：左侧产品大图，右侧三张质地或试色细节",wear:"上妆对比：左侧人物，右侧三种唇色或妆效",fit:"适合人群：产品氛围背景，上下两块适合与不适合说明卡"};copyText("生成一张1080×1440、3:4的小红书美妆海报。商品："+($("copyProduct").value||$("copyTopic").value)+"。主标题："+$("posterTitle").value+"。副标题："+$("posterSubtitle").value+"。卖点："+$("posterPoints").value+"。版式："+names[poster.template]+"。整体为柔雾裸粉、低饱和、精致水润的产品摄影风格，文字清晰准确，不添加虚假手机拍摄参数。")});
-syncControls();showEditor();renderTopics();renderPoster();
+$("repoSync").checked=!!repoCfg.sync;renderTopics();renderFavs();updateTask();renderNote();syncControls();showEditor();
 })();
 </script>
 </body>
